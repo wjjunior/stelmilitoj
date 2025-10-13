@@ -1,3 +1,81 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Star Wars Dashboard Custom Styles */
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-50;
+    font-family: "Arial", sans-serif;
+  }
+}
+
+@layer components {
+  .sw-container {
+    @apply max-w-6xl mx-auto px-4;
+  }
+
+  .sw-header {
+    @apply bg-gradient-to-br from-slate-900 to-slate-700 border-b-4 border-yellow-400 py-8 text-center shadow-2xl;
+  }
+
+  .sw-title {
+    @apply text-yellow-400 font-black text-5xl uppercase tracking-wider drop-shadow-lg mb-2;
+  }
+
+  .sw-card {
+    @apply bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-600 rounded-xl shadow-2xl p-6 text-slate-50;
+  }
+
+  .sw-button-primary {
+    @apply bg-gradient-to-r from-yellow-400 to-yellow-600 text-slate-900 border-2 border-yellow-400 rounded-lg px-6 py-2 font-bold uppercase tracking-wider shadow-lg transition-all duration-300 hover:shadow-yellow-400/30 hover:-translate-y-0.5;
+  }
+
+  .sw-button-secondary {
+    @apply bg-transparent text-yellow-400 border-2 border-yellow-400 rounded-lg px-6 py-2 font-bold uppercase tracking-wider transition-all duration-300 hover:bg-yellow-400 hover:text-slate-900 hover:shadow-yellow-400/30;
+  }
+
+  .sw-table {
+    @apply w-full border-collapse bg-slate-800 rounded-lg overflow-hidden shadow-xl;
+  }
+
+  .sw-table th {
+    @apply bg-slate-900 text-yellow-400 p-4 text-left font-bold uppercase tracking-wider border-b-2 border-yellow-400;
+  }
+
+  .sw-table td {
+    @apply p-4 border-b border-slate-600 text-slate-50;
+  }
+
+  .sw-table tr {
+    @apply transition-colors duration-200 hover:bg-yellow-400/10;
+  }
+
+  .sw-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .sw-loading {
+    @apply flex justify-center items-center py-8 text-yellow-400;
+  }
+
+  .sw-loading-spinner {
+    @apply w-10 h-10 border-4 border-slate-600 border-t-yellow-400 rounded-full animate-spin mr-4;
+  }
+
+  .sw-error {
+    @apply bg-red-500/10 border-2 border-red-500 rounded-lg p-6 text-red-400 text-center my-6;
+  }
+
+  .sw-pagination {
+    @apply flex justify-center items-center gap-2 mt-6;
+  }
+
+  .sw-pagination-button {
+    @apply bg-transparent text-yellow-400 border-2 border-yellow-400 rounded-lg min-w-10 h-10 flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 hover:bg-yellow-400 hover:text-slate-900 hover:shadow-yellow-400/30;
+  }
+
+  .sw-pagination-info {
+    @apply text-yellow-400 font-bold mx-4;
+  }
+}

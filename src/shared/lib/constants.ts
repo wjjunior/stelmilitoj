@@ -36,3 +36,41 @@ export const STALE_TIME = {
   LONG: 10 * MILLISECONDS_IN_MINUTE, // 10 minutes
   VERY_LONG: 30 * MILLISECONDS_IN_MINUTE, // 30 minutes
 } as const;
+
+// Pagination constants
+export const PAGINATION = {
+  DEFAULT_PAGE: 1,
+  ITEMS_PER_PAGE: 10,
+  DEFAULT_MAX_VISIBLE_PAGES: 5,
+  COMPACT_MAX_VISIBLE_PAGES: 3,
+  ADVANCED_MAX_VISIBLE_PAGES: 7,
+  FIRST_PAGE_THRESHOLD: 2,
+  LAST_PAGE_THRESHOLD: 2,
+  ELLIPSIS_THRESHOLD: 3,
+} as const;
+
+// Population formatting constants
+export const POPULATION_FORMATTING = {
+  BILLION_THRESHOLD: 1000000000,
+  MILLION_THRESHOLD: 1000000,
+  THOUSAND_THRESHOLD: 1000,
+  DECIMAL_PLACES: 1,
+  BASE_RADIX: 10,
+} as const;
+
+// UI component constants
+export const UI_CONSTANTS = {
+  ICON_SIZE: 16,
+  SPACING: {
+    SMALL: 2,
+    MEDIUM: 4,
+    LARGE: 6,
+  },
+  SIZES: {
+    CONTAINER_MAX_WIDTH: 6, // max-w-6xl
+    PADDING: 4, // px-4
+    HEADER_PADDING: 8, // py-8
+    FOOTER_MARGIN_TOP: 12, // mt-12
+    FOOTER_PADDING: 8, // py-8
+  },
+} as const;
