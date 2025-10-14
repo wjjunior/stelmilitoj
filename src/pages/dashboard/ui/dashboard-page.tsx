@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PlanetsTable, ResidentsModal } from "@/features/planets-table";
+import { PlanetsTable, ResidentsModal } from "@/features/dashboard";
 import { Header, Footer } from "@/shared/ui/components";
 import type { Planet } from "@/shared/types";
 
