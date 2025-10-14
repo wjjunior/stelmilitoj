@@ -1,3 +1,5 @@
+import type { SortDirection } from "../../../lib";
+
 export interface TableColumn<T = object> {
   key: keyof T;
   label: string;
@@ -17,7 +19,7 @@ export interface TableFilter<T = object> {
 
 export interface SortConfig {
   field: string;
-  direction: "asc" | "desc";
+  direction: SortDirection;
 }
 
 export interface PaginationConfig {
@@ -35,7 +37,7 @@ export interface DataTableProps<T = object> {
   data: T[];
   columns: TableColumn<T>[];
   filters?: TableFilter<T>[];
-  onSort?: (field: string, direction: "asc" | "desc") => void;
+  onSort?: (field: string, direction: SortDirection) => void;
   onFilter?: (filters: Record<string, unknown>) => void;
   onRowClick?: (item: T) => void;
   pagination?: PaginationConfig;

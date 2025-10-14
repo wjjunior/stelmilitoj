@@ -1,26 +1,33 @@
+// SCSS Variables for scrollbar styling
+$scrollbar-track-color: #1f2937;
+$scrollbar-thumb-color: #4b5563;
+$scrollbar-thumb-hover-color: #6b7280;
+$scrollbar-width: 6px;
+$scrollbar-border-radius: 3px;
+
 .dropdownContainer {
   min-width: 200px;
 }
 
 .customScrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #4b5563 #1f2937;
-}
+  scrollbar-color: $scrollbar-thumb-color $scrollbar-track-color;
 
-.customScrollbar::-webkit-scrollbar {
-  width: 6px;
-}
+  &::-webkit-scrollbar {
+    width: $scrollbar-width;
+  }
 
-.customScrollbar::-webkit-scrollbar-track {
-  background: #1f2937;
-  border-radius: 3px;
-}
+  &::-webkit-scrollbar-track {
+    background: $scrollbar-track-color;
+    border-radius: $scrollbar-border-radius;
+  }
 
-.customScrollbar::-webkit-scrollbar-thumb {
-  background: #4b5563;
-  border-radius: 3px;
-}
+  &::-webkit-scrollbar-thumb {
+    background: $scrollbar-thumb-color;
+    border-radius: $scrollbar-border-radius;
 
-.customScrollbar::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
+    &:hover {
+      background: $scrollbar-thumb-hover-color;
+    }
+  }
 }

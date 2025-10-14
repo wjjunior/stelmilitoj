@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef, useEffect } from "react";
 import { Search, Check, ChevronDown, ChevronUp } from "lucide-react";
-import styles from "./searchable-multi-select.module.css";
+import styles from "./searchable-multi-select.module.scss";
 
 export interface SearchableMultiSelectOption {
   value: string;
