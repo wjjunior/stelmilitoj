@@ -4,9 +4,11 @@ export const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-gradient-to-br from-slate-900 to-slate-700 border-t-4 border-yellow-400 py-8 text-center mt-12">
+    <footer className="bg-gradient-to-br from-slate-900 to-slate-700 border-t-4 border-yellow-400 py-4 sm:py-6 lg:py-8 text-center mt-4 sm:mt-8 lg:mt-12">
       <div className="sw-container">
-        <p className="text-yellow-400 text-sm">{t("footer.forceBeWithYou")}</p>
+        <p className="text-yellow-400 text-xs sm:text-sm lg:text-base">
+          {t("footer.forceBeWithYou")}
+        </p>
       </div>
     </footer>
   );

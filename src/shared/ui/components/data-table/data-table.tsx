@@ -169,9 +169,9 @@ export const DataTable = <T extends object>({
 
   return (
     <div className={`sw-card ${className}`}>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="sw-title">{title}</h2>
-        <div className="text-sm text-gray-400">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 sm:mb-6 gap-2">
+        <h2 className="sw-title text-2xl sm:text-3xl lg:text-4xl">{title}</h2>
+        <div className="text-xs sm:text-sm text-gray-400">
           {t("dataTable.filteredItems", {
             showing: paginatedData.length,
             filtered: filteredAndSortedData.length,
@@ -181,12 +181,15 @@ export const DataTable = <T extends object>({
       </div>
 
       {filters.length > 0 && (
-        <div className="mb-6 space-y-4">
-          <div className="flex flex-wrap gap-4 items-end justify-end">
+        <div className="mb-4 sm:mb-6 space-y-3 sm:space-y-4">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 items-stretch sm:items-end justify-end">
             {filters.map((filter) => (
-              <div key={filter.key as string} className="flex flex-col">
+              <div
+                key={filter.key as string}
+                className="flex flex-col min-w-0 sm:min-w-fit"
+              >
                 {filter.type !== "multi-select" && (
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1 sm:mb-2">
                     {filter.label}
                   </label>
                 )}
@@ -197,8 +200,8 @@ export const DataTable = <T extends object>({
         </div>
       )}
 
-      <div className="overflow-x-auto">
-        <table className="sw-table">
+      <div className="overflow-x-auto -mx-4 sm:mx-0">
+        <table className="sw-table w-full">
           <thead>
             <tr>
               {columns.map((column) => (
@@ -208,14 +211,16 @@ export const DataTable = <T extends object>({
                     column.sortable !== false
                       ? "cursor-pointer hover:bg-gray-700 select-none"
                       : ""
-                  }`}
+                  } px-2 sm:px-4`}
                   onClick={() =>
                     column.sortable !== false &&
                     handleSort(column.key as string)
                   }
                 >
-                  <div className="flex items-center gap-2">
-                    {column.label}
+                  <div className="flex items-center gap-1 sm:gap-2">
+                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider">
+                      {column.label}
+                    </span>
                     {column.sortable !== false &&
                       getSortIcon(column.key as string)}
                   </div>
@@ -234,10 +239,15 @@ export const DataTable = <T extends object>({
                   }`}
                 >
                   {columns.map((column) => (
-                    <td key={column.key as string} className={column.className}>
-                      {column.render
-                        ? column.render(item[column.key], item)
-                        : String(item[column.key] || "")}
+                    <td
+                      key={column.key as string}
+                      className={`${column.className} px-2 sm:px-4 py-2 sm:py-4`}
+                    >
+                      <div className="text-xs sm:text-sm">
+                        {column.render
+                          ? column.render(item[column.key], item)
+                          : String(item[column.key] || "")}
+                      </div>
                     </td>
                   ))}
                 </tr>
@@ -246,7 +256,7 @@ export const DataTable = <T extends object>({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="text-center py-8 text-gray-400"
+                  className="text-center py-6 sm:py-8 text-gray-400 text-sm sm:text-base"
                 >
                   {emptyMessage}
                 </td>

@@ -18,10 +18,10 @@ export const DashboardPage = () => {
   };
 
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
       <Header />
 
-      <main className="min-h-screen py-12">
+      <main className="flex-1 py-4 sm:py-8 lg:py-12">
         <div className="sw-container">
           <PlanetsTable onPlanetClick={handlePlanetClick} />
         </div>

@@ -86,7 +86,7 @@ const meta: Meta<typeof BarChart> = {
     docs: {
       description: {
         component:
-          "A responsive bar chart component built with Recharts. Displays data as horizontal bars with customizable colors, tooltips, and includes a legend.",
+          "A responsive bar chart component built with Recharts. Displays data as vertical bars with customizable colors, custom tooltips with background, and optional title. Optimized for mobile-first design.",
       },
     },
   },
@@ -104,21 +104,9 @@ const meta: Meta<typeof BarChart> = {
       description: "Additional CSS classes for styling",
       control: "text",
     },
-    xLabel: {
-      description: "Label for the X-axis",
+    title: {
+      description: "Title displayed inside the chart background area",
       control: "text",
-    },
-    yLabel: {
-      description: "Label for the Y-axis",
-      control: "text",
-    },
-    showLegend: {
-      description: "Whether to display the legend on the right side",
-      control: "boolean",
-    },
-    showXAxisLabels: {
-      description: "Whether to display labels on the X-axis below the bars",
-      control: "boolean",
     },
   },
 };
@@ -301,17 +289,16 @@ export const MonochromeTheme: Story = {
   },
 };
 
-export const WithLabels: Story = {
+export const WithTitle: Story = {
   args: {
     data: sampleData,
-    xLabel: "Planet Name",
-    yLabel: "Population",
+    title: "Planet Populations",
   },
   parameters: {
     docs: {
       description: {
         story:
-          "Bar chart with custom axis labels for better context and understanding.",
+          "Bar chart with a title displayed inside the chart background area.",
       },
     },
   },
@@ -325,53 +312,7 @@ export const Interactive: Story = {
     docs: {
       description: {
         story:
-          "Interactive bar chart - hover over bars to see detailed tooltips with values.",
-      },
-    },
-  },
-};
-
-export const WithoutLegend: Story = {
-  args: {
-    data: sampleData,
-    showLegend: false,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "Bar chart without the legend, giving more space to the chart itself.",
-      },
-    },
-  },
-};
-
-export const WithoutXAxisLabels: Story = {
-  args: {
-    data: sampleData,
-    showXAxisLabels: false,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "Bar chart without X-axis labels below the bars. Tooltips still show the names when hovering.",
-      },
-    },
-  },
-};
-
-export const MinimalChart: Story = {
-  args: {
-    data: sampleData,
-    showLegend: false,
-    showXAxisLabels: false,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "Minimal bar chart with both legend and X-axis labels hidden for a clean, compact appearance.",
+          "Interactive bar chart - hover over bars to see detailed tooltips with background and values.",
       },
     },
   },

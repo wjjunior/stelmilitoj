@@ -66,35 +66,39 @@ export const Pagination = ({
   const endItem = Math.min(currentPage * itemsPerPage, totalItems);
 
   return (
-    <div className={`space-y-4 ${className}`}>
-      <div className="sw-pagination">
+    <div className={`space-y-3 sm:space-y-4 ${className}`}>
+      <div className="sw-pagination flex-wrap gap-1 sm:gap-2">
         {showFirstLast && currentPage > PAGINATION.FIRST_PAGE_THRESHOLD && (
           <>
             <button
-              className="sw-pagination-button"
+              className="sw-pagination-button min-w-8 h-8 sm:min-w-10 sm:h-10 text-xs sm:text-sm"
               onClick={() => onPageChange(PAGINATION.DEFAULT_PAGE)}
               disabled={currentPage === PAGINATION.DEFAULT_PAGE}
             >
               {PAGINATION.DEFAULT_PAGE}
             </button>
             {currentPage > PAGINATION.ELLIPSIS_THRESHOLD && (
-              <span className="sw-pagination-info">...</span>
+              <span className="sw-pagination-info text-xs sm:text-sm">...</span>
             )}
           </>
         )}
 
         <button
-          className="sw-pagination-button"
+          className="sw-pagination-button min-w-8 h-8 sm:min-w-10 sm:h-10"
           onClick={() => onPageChange(currentPage - PAGINATION.DEFAULT_PAGE)}
           disabled={currentPage === PAGINATION.DEFAULT_PAGE}
         >
-          <ChevronLeftIcon size={UI_CONSTANTS.ICON_SIZE} />
+          <ChevronLeftIcon size={16} className="sm:hidden" />
+          <ChevronLeftIcon
+            size={UI_CONSTANTS.ICON_SIZE}
+            className="hidden sm:block"
+          />
         </button>
 
         {visiblePages.map((page) => (
           <button
             key={page}
-            className={`sw-pagination-button ${
+            className={`sw-pagination-button min-w-8 h-8 sm:min-w-10 sm:h-10 text-xs sm:text-sm ${
               page === currentPage
                 ? "bg-yellow-400 text-slate-900 border-yellow-400"
                 : ""
@@ -106,21 +110,27 @@ export const Pagination = ({
         ))}
 
         <button
-          className="sw-pagination-button"
+          className="sw-pagination-button min-w-8 h-8 sm:min-w-10 sm:h-10"
           onClick={() => onPageChange(currentPage + PAGINATION.DEFAULT_PAGE)}
           disabled={currentPage === totalPages}
         >
-          <ChevronRightIcon size={UI_CONSTANTS.ICON_SIZE} />
+          <ChevronRightIcon size={16} className="sm:hidden" />
+          <ChevronRightIcon
+            size={UI_CONSTANTS.ICON_SIZE}
+            className="hidden sm:block"
+          />
         </button>
 
         {showFirstLast &&
           currentPage < totalPages - PAGINATION.DEFAULT_PAGE && (
             <>
               {currentPage < totalPages - PAGINATION.LAST_PAGE_THRESHOLD && (
-                <span className="sw-pagination-info">...</span>
+                <span className="sw-pagination-info text-xs sm:text-sm">
+                  ...
+                </span>
               )}
               <button
-                className="sw-pagination-button"
+                className="sw-pagination-button min-w-8 h-8 sm:min-w-10 sm:h-10 text-xs sm:text-sm"
                 onClick={() => onPageChange(totalPages)}
                 disabled={currentPage === totalPages}
               >
@@ -131,15 +141,15 @@ export const Pagination = ({
       </div>
 
       {showInfo && (
-        <div className="text-center">
-          <span className="sw-pagination-info">
+        <div className="text-center space-y-1">
+          <div className="sw-pagination-info text-xs sm:text-sm">
             {t("pagination.pageOf", {
               current: currentPage,
               total: totalPages,
             })}
-          </span>
-          <div className={`mt-${UI_CONSTANTS.SPACING.SMALL}`}>
-            <small className="text-slate-400">
+          </div>
+          <div>
+            <small className="text-slate-400 text-xs sm:text-sm">
               {t("pagination.showing", {
                 start: startItem,
                 end: endItem,

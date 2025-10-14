@@ -4,16 +4,16 @@ export const Header = () => {
   return (
     <header className="sw-header relative">
       <div className="sw-container">
-        <div className="flex justify-center items-center">
+        <div className="flex justify-center items-center relative">
           <img
             src="/assets/sw_logo.svg"
             alt="Star Wars Logo"
-            className="h-24 w-auto md:h-32 lg:h-40"
+            className="h-16 w-auto sm:h-20 md:h-24 lg:h-32 xl:h-40"
           />
+          <div className="absolute top-0 right-0 sm:top-2 sm:right-2">
+            <LanguageSelector />
+          </div>
         </div>
-      </div>
-      <div className="absolute top-4 right-4">
-        <LanguageSelector />
       </div>
     </header>
   );

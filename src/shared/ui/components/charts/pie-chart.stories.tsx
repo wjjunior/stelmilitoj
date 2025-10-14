@@ -76,7 +76,7 @@ const meta: Meta<typeof PieChart> = {
     docs: {
       description: {
         component:
-          "A responsive pie chart component built with Recharts. Displays data as proportional segments with customizable colors and includes a legend.",
+          "A responsive pie chart component built with Recharts. Displays data as proportional segments with customizable colors, custom tooltips with background, optional title, and includes a legend. Optimized for mobile-first design.",
       },
     },
   },
@@ -97,6 +97,10 @@ const meta: Meta<typeof PieChart> = {
     showLegend: {
       description: "Whether to display the legend on the right side",
       control: "boolean",
+    },
+    title: {
+      description: "Title displayed inside the chart background area",
+      control: "text",
     },
   },
 };
@@ -290,6 +294,35 @@ export const CompactView: Story = {
       description: {
         story:
           "Compact pie chart without legend, ideal for smaller spaces or when legend information is not needed.",
+      },
+    },
+  },
+};
+
+export const WithTitle: Story = {
+  args: {
+    data: sampleData,
+    title: "Planet Population Distribution",
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Pie chart with a title displayed inside the chart background area.",
+      },
+    },
+  },
+};
+
+export const Interactive: Story = {
+  args: {
+    data: sampleData,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Interactive pie chart - hover over segments to see detailed tooltips with background and values.",
       },
     },
   },

@@ -23,40 +23,55 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
         label: t("planets.name"),
         sortable: true,
         render: (value) => (
-          <strong className="text-yellow-400">{String(value)}</strong>
+          <strong className="text-yellow-400 text-xs sm:text-sm">
+            {String(value)}
+          </strong>
         ),
       },
       {
         key: "climate",
         label: t("planets.climate"),
         sortable: false,
+        render: (value) => (
+          <span className="text-xs sm:text-sm">{String(value)}</span>
+        ),
       },
       {
         key: "terrain",
         label: t("planets.terrain"),
         sortable: false,
+        render: (value) => (
+          <span className="text-xs sm:text-sm">{String(value)}</span>
+        ),
       },
       {
         key: "population",
         label: t("planets.population"),
         sortable: true,
-        render: (value) => formatPopulation(String(value)),
+        render: (value) => (
+          <span className="text-xs sm:text-sm">
+            {formatPopulation(String(value))}
+          </span>
+        ),
       },
       {
         key: "diameter",
         label: t("planets.diameter"),
         sortable: true,
-        render: (value) =>
-          String(value) === "unknown"
-            ? t("planets.unknown")
-            : `${parseInt(String(value), 10).toLocaleString()} km`,
+        render: (value) => (
+          <span className="text-xs sm:text-sm">
+            {String(value) === "unknown"
+              ? t("planets.unknown")
+              : `${parseInt(String(value), 10).toLocaleString()} km`}
+          </span>
+        ),
       },
       {
         key: "residents",
         label: t("planets.residents"),
         sortable: false,
         render: (value) => (
-          <span className="text-yellow-400">
+          <span className="text-yellow-400 text-xs sm:text-sm">
             {t("planets.residentsCount", { count: (value as string[]).length })}
           </span>
         ),

@@ -112,25 +112,25 @@ export const ResidentsModal = ({
     loading,
     hasData,
     children,
-    isLast = false,
   }: {
     title: string;
     loading: boolean;
     hasData: boolean;
     children: React.ReactNode;
-    isLast?: boolean;
   }) => (
-    <div className={isLast ? "mb-8" : ""}>
-      <h3 className="sw-title mb-4">{title}</h3>
+    <div>
+      <h3 className="sw-title mb-3 sm:mb-4 text-xl sm:text-2xl lg:text-4xl">
+        {title}
+      </h3>
       {loading ? (
-        <div className="sw-loading py-10">
+        <div className="sw-loading py-6 sm:py-10">
           <div className="sw-loading-spinner"></div>
-          <span>{t("app.loading")}</span>
+          <span className="text-sm sm:text-base">{t("app.loading")}</span>
         </div>
       ) : hasData ? (
         children
       ) : (
-        <div className="text-center text-gray-400 py-10">
+        <div className="text-center text-gray-400 py-6 sm:py-10 text-sm sm:text-base">
           {t("charts.noData")}
         </div>
       )}
@@ -139,33 +139,33 @@ export const ResidentsModal = ({
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
+      className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-2 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="bg-gray-900 rounded-lg max-w-6xl w-full max-h-[90vh] flex flex-col border border-gray-700"
+        className="bg-gray-900 rounded-lg max-w-6xl w-full max-h-[95vh] sm:max-h-[90vh] flex flex-col border border-gray-700"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between p-6 border-b border-gray-700 flex-shrink-0">
-          <h2 className="text-2xl font-bold text-yellow-400">
+        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-700 flex-shrink-0">
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-yellow-400 truncate pr-2">
             {t("residents.modalTitle", { planetName: planet.name })}
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white transition-colors p-2"
+            className="text-gray-400 hover:text-white transition-colors p-1 sm:p-2 flex-shrink-0"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-8 pb-20">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 sm:space-y-8 pb-16 sm:pb-20">
           <MetricsCard
             averageHeight={averageMetrics.averageHeight}
             averageMass={averageMetrics.averageMass}
             loading={isLoading}
           />
 
-          <div className="max-h-[calc(90vh-120px)]">
+          <div className="max-h-[calc(95vh-200px)] sm:max-h-[calc(90vh-120px)]">
             <DataTable
               data={residents}
               columns={columns}
@@ -186,26 +186,32 @@ export const ResidentsModal = ({
             />
           </div>
 
-          <ChartSection
-            title={t("residents.gender")}
-            loading={isLoading}
-            hasData={genderData.length > 0}
-          >
-            <Charts.PieChart data={genderData} />
-          </ChartSection>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <ChartSection
+              title=""
+              loading={isLoading}
+              hasData={genderData.length > 0}
+            >
+              <Charts.PieChart
+                data={genderData}
+                title={t("residents.gender")}
+              />
+            </ChartSection>
 
-          <ChartSection
-            title={t("residents.height")}
-            loading={isLoading}
-            hasData={heightData.length > 0}
-            isLast={true}
-          >
-            <Charts.BarChart
-              data={heightData.map((d) => ({ name: d.name, value: d.height }))}
-              showLegend={true}
-              showXAxisLabels={false}
-            />
-          </ChartSection>
+            <ChartSection
+              title=""
+              loading={isLoading}
+              hasData={heightData.length > 0}
+            >
+              <Charts.BarChart
+                data={heightData.map((d) => ({
+                  name: d.name,
+                  value: d.height,
+                }))}
+                title={t("residents.height")}
+              />
+            </ChartSection>
+          </div>
         </div>
       </div>
     </div>

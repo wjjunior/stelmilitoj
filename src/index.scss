@@ -57,25 +57,25 @@ $sw-off-white: #f8f9fa;
 
 @layer components {
   .sw-container {
-    @apply max-w-6xl mx-auto px-4;
+    @apply max-w-6xl mx-auto px-2 sm:px-4;
   }
 
   .sw-header {
-    @apply bg-gradient-to-br from-slate-900 to-slate-700 border-b-4 border-yellow-400 py-8 text-center shadow-2xl;
+    @apply bg-gradient-to-br from-slate-900 to-slate-700 border-b-4 border-yellow-400 py-4 sm:py-6 lg:py-8 text-center shadow-2xl;
   }
 
   .sw-title {
-    @apply text-yellow-400 font-black text-4xl uppercase tracking-wider drop-shadow-lg mb-2;
+    @apply text-yellow-400 font-black text-xl sm:text-2xl lg:text-3xl xl:text-4xl uppercase tracking-wider drop-shadow-lg mb-2;
   }
 
   .sw-card {
     @include sw-card-base;
-    @apply bg-gradient-to-br from-slate-900 to-slate-800;
+    @apply bg-gradient-to-br from-slate-900 to-slate-800 p-3 sm:p-4 lg:p-6;
   }
 
   .sw-button-primary {
     @include sw-button-base;
-    @apply bg-gradient-to-r from-yellow-400 to-yellow-600 text-slate-900 border-2 border-yellow-400 shadow-lg;
+    @apply bg-gradient-to-r from-yellow-400 to-yellow-600 text-slate-900 border-2 border-yellow-400 shadow-lg px-4 sm:px-6 py-2 text-sm sm:text-base;
 
     &:hover {
       @apply shadow-yellow-400/30 -translate-y-0.5;
@@ -84,7 +84,7 @@ $sw-off-white: #f8f9fa;
 
   .sw-button-secondary {
     @include sw-button-base;
-    @apply bg-transparent text-yellow-400 border-2 border-yellow-400;
+    @apply bg-transparent text-yellow-400 border-2 border-yellow-400 px-4 sm:px-6 py-2 text-sm sm:text-base;
 
     &:hover {
       @apply bg-yellow-400 text-slate-900 shadow-yellow-400/30;
@@ -95,11 +95,11 @@ $sw-off-white: #f8f9fa;
     @apply w-full border-collapse bg-slate-800 rounded-lg overflow-hidden shadow-xl;
 
     th {
-      @apply bg-slate-900 text-yellow-400 p-4 text-left font-bold uppercase tracking-wider border-b-2 border-yellow-400;
+      @apply bg-slate-900 text-yellow-400 px-2 sm:px-4 py-2 sm:py-3 lg:py-4 text-left font-bold uppercase tracking-wider border-b-2 border-yellow-400 text-xs sm:text-sm;
     }
 
     td {
-      @apply p-4 border-b border-slate-600 text-slate-50;
+      @apply px-2 sm:px-4 py-2 sm:py-3 lg:py-4 border-b border-slate-600 text-slate-50;
     }
 
     tr {
@@ -116,23 +116,23 @@ $sw-off-white: #f8f9fa;
   }
 
   .sw-loading {
-    @apply flex justify-center items-center py-8 text-yellow-400;
+    @apply flex justify-center items-center py-4 sm:py-6 lg:py-8 text-yellow-400;
   }
 
   .sw-loading-spinner {
-    @apply w-10 h-10 border-4 border-slate-600 border-t-yellow-400 rounded-full animate-spin mr-4;
+    @apply w-8 h-8 sm:w-10 sm:h-10 border-4 border-slate-600 border-t-yellow-400 rounded-full animate-spin mr-2 sm:mr-4;
   }
 
   .sw-error {
-    @apply bg-red-500/10 border-2 border-red-500 rounded-lg p-6 text-red-400 text-center my-6;
+    @apply bg-red-500/10 border-2 border-red-500 rounded-lg p-4 sm:p-6 text-red-400 text-center my-4 sm:my-6 text-sm sm:text-base;
   }
 
   .sw-pagination {
-    @apply flex justify-center items-center gap-2 mt-6;
+    @apply flex justify-center items-center gap-1 sm:gap-2 mt-4 sm:mt-6 flex-wrap;
   }
 
   .sw-pagination-button {
-    @apply bg-transparent text-yellow-400 border-2 border-yellow-400 rounded-lg min-w-10 h-10 flex items-center justify-center transition-all duration-300;
+    @apply bg-transparent text-yellow-400 border-2 border-yellow-400 rounded-lg min-w-8 h-8 sm:min-w-10 sm:h-10 flex items-center justify-center transition-all duration-300 text-xs sm:text-sm;
 
     &:disabled {
       @apply opacity-50 cursor-not-allowed;
@@ -144,6 +144,6 @@ $sw-off-white: #f8f9fa;
   }
 
   .sw-pagination-info {
-    @apply text-yellow-400 font-bold mx-4;
+    @apply text-yellow-400 font-bold mx-2 sm:mx-4 text-xs sm:text-sm;
   }
 }

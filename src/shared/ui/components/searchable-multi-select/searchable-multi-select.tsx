@@ -103,31 +103,36 @@ export const SearchableMultiSelect = ({
   }, []);
 
   return (
-    <div className={`relative inline-block ${className}`} ref={dropdownRef}>
+    <div
+      className={`relative inline-block w-full sm:w-fit ${className}`}
+      ref={dropdownRef}
+    >
       <div
-        className="min-h-11 px-4 py-3 bg-gray-800 border border-gray-600 rounded-md cursor-pointer hover:border-gray-500 focus-within:ring-2 focus-within:ring-yellow-400 focus-within:border-transparent w-fit min-w-32"
+        className="min-h-10 sm:min-h-11 px-3 sm:px-4 py-2 sm:py-3 bg-gray-800 border border-gray-600 rounded-md cursor-pointer hover:border-gray-500 focus-within:ring-2 focus-within:ring-yellow-400 focus-within:border-transparent w-full sm:w-fit sm:min-w-32"
         onClick={() => setIsOpen(!isOpen)}
       >
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-white text-sm font-semibold">{title}</span>
+          <div className="flex items-center gap-1 sm:gap-2 min-w-0">
+            <span className="text-white text-xs sm:text-sm font-semibold truncate">
+              {title}
+            </span>
             {selectedOptions.length > 0 && (
-              <span className="text-gray-400 text-sm">
+              <span className="text-gray-400 text-xs sm:text-sm flex-shrink-0">
                 ({selectedOptions.length})
               </span>
             )}
           </div>
           {isOpen ? (
-            <ChevronUp className="w-4 h-4 text-gray-400" />
+            <ChevronUp className="w-4 h-4 text-gray-400 flex-shrink-0" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-gray-400" />
+            <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />
           )}
         </div>
       </div>
 
       {isOpen && (
         <div
-          className={`absolute top-full z-50 mt-1 bg-gray-800 border border-gray-600 rounded-md shadow-lg max-h-80 overflow-hidden flex flex-col min-w-full w-max ${
+          className={`absolute top-full z-50 mt-1 bg-gray-800 border border-gray-600 rounded-md shadow-lg max-h-80 overflow-hidden flex flex-col w-full sm:min-w-full sm:w-max ${
             styles.dropdownContainer
           } ${dropdownPosition === "right" ? "right-0" : "left-0"}`}
         >
@@ -139,7 +144,7 @@ export const SearchableMultiSelect = ({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full pl-10 pr-3 py-2 bg-gray-700 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent text-white placeholder-gray-400"
+                className="w-full pl-10 pr-3 py-2 bg-gray-700 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent text-white placeholder-gray-400 text-sm"
                 autoFocus
               />
             </div>
@@ -154,11 +159,11 @@ export const SearchableMultiSelect = ({
                 return (
                   <div
                     key={option.value}
-                    className="flex items-center gap-3 px-3 py-2 hover:bg-gray-700 cursor-pointer"
+                    className="flex items-center gap-2 sm:gap-3 px-3 py-2 hover:bg-gray-700 cursor-pointer"
                     onClick={() => handleToggleOption(option.value)}
                   >
                     <div
-                      className={`w-4 h-4 border-2 rounded flex items-center justify-center ${
+                      className={`w-4 h-4 border-2 rounded flex items-center justify-center flex-shrink-0 ${
                         isSelected
                           ? "bg-yellow-400 border-yellow-400"
                           : "border-gray-400"
@@ -166,12 +171,14 @@ export const SearchableMultiSelect = ({
                     >
                       {isSelected && <Check className="w-3 h-3 text-black" />}
                     </div>
-                    <span className="text-white text-sm">{option.label}</span>
+                    <span className="text-white text-xs sm:text-sm truncate">
+                      {option.label}
+                    </span>
                   </div>
                 );
               })
             ) : (
-              <div className="px-3 py-4 text-center text-gray-400 text-sm">
+              <div className="px-3 py-4 text-center text-gray-400 text-xs sm:text-sm">
                 No options found
               </div>
             )}
@@ -182,14 +189,14 @@ export const SearchableMultiSelect = ({
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="flex-1 px-3 py-2 text-sm text-gray-300 hover:bg-gray-700 rounded-md border border-gray-600 hover:border-gray-500 transition-colors"
+                className="flex-1 px-3 py-2 text-xs sm:text-sm text-gray-300 hover:bg-gray-700 rounded-md border border-gray-600 hover:border-gray-500 transition-colors"
               >
                 Clear
               </button>
               <button
                 type="button"
                 onClick={handleApply}
-                className="flex-1 px-3 py-2 text-sm text-black bg-yellow-400 hover:bg-yellow-500 rounded-md font-medium transition-colors"
+                className="flex-1 px-3 py-2 text-xs sm:text-sm text-black bg-yellow-400 hover:bg-yellow-500 rounded-md font-medium transition-colors"
               >
                 Apply
               </button>
