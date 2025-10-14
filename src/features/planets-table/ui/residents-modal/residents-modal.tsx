@@ -97,13 +97,15 @@ export const ResidentsModal = ({
     loading,
     hasData,
     children,
+    isLast = false,
   }: {
     title: string;
     loading: boolean;
     hasData: boolean;
     children: React.ReactNode;
+    isLast?: boolean;
   }) => (
-    <div>
+    <div className={isLast ? "mb-8" : ""}>
       <h3 className="sw-title mb-4">{title}</h3>
       {loading ? (
         <div className="sw-loading py-10">
@@ -141,7 +143,7 @@ export const ResidentsModal = ({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-8">
+        <div className="flex-1 overflow-y-auto p-6 space-y-8 pb-20">
           <div className="max-h-[calc(90vh-120px)]">
             <DataTable
               data={residents}
@@ -175,9 +177,12 @@ export const ResidentsModal = ({
             title={t("residents.height")}
             loading={isLoading}
             hasData={heightData.length > 0}
+            isLast={true}
           >
             <Charts.BarChart
               data={heightData.map((d) => ({ name: d.name, value: d.height }))}
+              showLegend={true}
+              showXAxisLabels={false}
             />
           </ChartSection>
         </div>

@@ -112,6 +112,14 @@ const meta: Meta<typeof BarChart> = {
       description: "Label for the Y-axis",
       control: "text",
     },
+    showLegend: {
+      description: "Whether to display the legend on the right side",
+      control: "boolean",
+    },
+    showXAxisLabels: {
+      description: "Whether to display labels on the X-axis below the bars",
+      control: "boolean",
+    },
   },
 };
 
@@ -318,6 +326,52 @@ export const Interactive: Story = {
       description: {
         story:
           "Interactive bar chart - hover over bars to see detailed tooltips with values.",
+      },
+    },
+  },
+};
+
+export const WithoutLegend: Story = {
+  args: {
+    data: sampleData,
+    showLegend: false,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Bar chart without the legend, giving more space to the chart itself.",
+      },
+    },
+  },
+};
+
+export const WithoutXAxisLabels: Story = {
+  args: {
+    data: sampleData,
+    showXAxisLabels: false,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Bar chart without X-axis labels below the bars. Tooltips still show the names when hovering.",
+      },
+    },
+  },
+};
+
+export const MinimalChart: Story = {
+  args: {
+    data: sampleData,
+    showLegend: false,
+    showXAxisLabels: false,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Minimal bar chart with both legend and X-axis labels hidden for a clean, compact appearance.",
       },
     },
   },

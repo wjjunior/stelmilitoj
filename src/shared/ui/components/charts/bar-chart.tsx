@@ -20,6 +20,8 @@ export interface BarChartProps {
   className?: string;
   xLabel?: string;
   yLabel?: string;
+  showLegend?: boolean;
+  showXAxisLabels?: boolean;
 }
 
 export const BarChart = ({
@@ -34,6 +36,8 @@ export const BarChart = ({
     "#06b6d4",
   ],
   className = "",
+  showLegend = true,
+  showXAxisLabels = true,
 }: BarChartProps) => {
   const CustomTooltip = ({
     active,
@@ -54,7 +58,11 @@ export const BarChart = ({
   };
 
   return (
-    <div className={`w-full h-64 flex items-center gap-6 ${className}`}>
+    <div
+      className={`w-full h-64 flex items-center ${
+        showLegend ? "gap-6" : ""
+      } ${className}`}
+    >
       <div className="flex-1 h-full">
         <ResponsiveContainer width="100%" height="100%">
           <RCBarChart
@@ -64,11 +72,12 @@ export const BarChart = ({
             <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
             <XAxis
               dataKey="name"
-              stroke="#9CA3AF"
+              stroke={showXAxisLabels ? "#9CA3AF" : "transparent"}
               interval={0}
               angle={-15}
               textAnchor="end"
-              height={50}
+              height={showXAxisLabels ? 50 : 0}
+              tick={showXAxisLabels}
             />
             <YAxis stroke="#9CA3AF" />
             <Tooltip content={<CustomTooltip />} />
@@ -83,28 +92,30 @@ export const BarChart = ({
           </RCBarChart>
         </ResponsiveContainer>
       </div>
-      <ul className="w-48 space-y-2">
-        {data.map((d, index) => (
-          <li key={d.name} className="flex items-center gap-2 text-gray-200">
-            <span
-              className={`inline-block w-3 h-3 rounded-sm ${
-                [
-                  "bg-amber-500",
-                  "bg-blue-500",
-                  "bg-emerald-500",
-                  "bg-red-500",
-                  "bg-violet-500",
-                  "bg-yellow-500",
-                  "bg-cyan-500",
-                ][index % 7]
-              }`}
-            />
-            <span className="truncate" title={`${d.name}: ${d.value}`}>
-              {d.name}: {d.value}
-            </span>
-          </li>
-        ))}
-      </ul>
+      {showLegend && (
+        <ul className="w-48 space-y-2">
+          {data.map((d, index) => (
+            <li key={d.name} className="flex items-center gap-2 text-gray-200">
+              <span
+                className={`inline-block w-3 h-3 rounded-sm ${
+                  [
+                    "bg-amber-500",
+                    "bg-blue-500",
+                    "bg-emerald-500",
+                    "bg-red-500",
+                    "bg-violet-500",
+                    "bg-yellow-500",
+                    "bg-cyan-500",
+                  ][index % 7]
+                }`}
+              />
+              <span className="truncate" title={`${d.name}: ${d.value}`}>
+                {d.name}: {d.value}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 };

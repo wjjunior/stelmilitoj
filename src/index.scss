@@ -29,6 +29,30 @@ $sw-off-white: #f8f9fa;
     @apply bg-slate-950 text-slate-50;
     font-family: "Arial", sans-serif;
   }
+
+  // Global scrollbar styling
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #4b5563 #1f2937;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #1f2937;
+      border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #4b5563;
+      border-radius: 3px;
+
+      &:hover {
+        background: #6b7280;
+      }
+    }
+  }
 }
 
 @layer components {
@@ -52,7 +76,7 @@ $sw-off-white: #f8f9fa;
   .sw-button-primary {
     @include sw-button-base;
     @apply bg-gradient-to-r from-yellow-400 to-yellow-600 text-slate-900 border-2 border-yellow-400 shadow-lg;
-    
+
     &:hover {
       @apply shadow-yellow-400/30 -translate-y-0.5;
     }
@@ -61,7 +85,7 @@ $sw-off-white: #f8f9fa;
   .sw-button-secondary {
     @include sw-button-base;
     @apply bg-transparent text-yellow-400 border-2 border-yellow-400;
-    
+
     &:hover {
       @apply bg-yellow-400 text-slate-900 shadow-yellow-400/30;
     }
@@ -80,7 +104,7 @@ $sw-off-white: #f8f9fa;
 
     tr {
       @apply transition-colors duration-200;
-      
+
       &:hover {
         @apply bg-yellow-400/10;
       }
@@ -109,7 +133,7 @@ $sw-off-white: #f8f9fa;
 
   .sw-pagination-button {
     @apply bg-transparent text-yellow-400 border-2 border-yellow-400 rounded-lg min-w-10 h-10 flex items-center justify-center transition-all duration-300;
-    
+
     &:disabled {
       @apply opacity-50 cursor-not-allowed;
     }

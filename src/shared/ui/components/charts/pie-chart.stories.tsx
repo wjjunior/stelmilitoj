@@ -94,6 +94,10 @@ const meta: Meta<typeof PieChart> = {
       description: "Additional CSS classes for styling",
       control: "text",
     },
+    showLegend: {
+      description: "Whether to display the legend on the right side",
+      control: "boolean",
+    },
   },
 };
 
@@ -256,6 +260,36 @@ export const MonochromeTheme: Story = {
       description: {
         story:
           "Pie chart using a monochrome color scheme for a more subtle appearance.",
+      },
+    },
+  },
+};
+
+export const WithoutLegend: Story = {
+  args: {
+    data: sampleData,
+    showLegend: false,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Pie chart without the legend, giving more space to the chart itself.",
+      },
+    },
+  },
+};
+
+export const CompactView: Story = {
+  args: {
+    data: climateData,
+    showLegend: false,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Compact pie chart without legend, ideal for smaller spaces or when legend information is not needed.",
       },
     },
   },
