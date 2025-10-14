@@ -43,5 +43,13 @@
     "next": "Próximo",
     "first": "Primeiro",
     "last": "Último"
+  },
+  "residents": {
+    "modalTitle": "Habitantes de {{planetName}}",
+    "name": "Nome",
+    "height": "Altura",
+    "mass": "Massa",
+    "gender": "Gênero",
+    "noResidents": "Nenhum habitante conhecido para este planeta"
   }
 }
