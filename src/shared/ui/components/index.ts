@@ -13,5 +13,4 @@ export type {
   SortConfig,
   PaginationConfig,
 } from "./data-table";
-export { ResidentsModal } from "./residents-modal";
 export * as Charts from "./charts";

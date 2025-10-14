@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { PlanetsTable } from "../../../features/planets-table";
-import { Header, Footer, ResidentsModal } from "../../../shared/ui/components";
+import { PlanetsTable, ResidentsModal } from "../../../features/planets-table";
+import { Header, Footer } from "../../../shared/ui/components";
 import type { Planet } from "../../../shared/types";
 
 export const DashboardPage = () => {

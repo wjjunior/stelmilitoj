@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
-import { useResidents } from "../../../lib/react-query";
-import { PAGINATION } from "../../../lib";
-import { DataTable } from "../data-table";
-import type { Planet, Resident } from "../../../types";
-import type { TableColumn } from "../data-table";
-import { Charts } from "..";
+import { useResidents } from "../../../../shared/lib/react-query";
+import { PAGINATION } from "../../../../shared/lib";
+import { DataTable } from "../../../../shared/ui/components/data-table";
+import type { Planet, Resident } from "../../../../shared/types";
+import type { TableColumn } from "../../../../shared/ui/components/data-table";
+import { Charts } from "../../../../shared/ui/components";
 import { groupBy, map as lodashMap, toNumber } from "lodash";
 
 interface ResidentsModalProps {
