@@ -39,6 +39,7 @@
   },
   "pagination": {
     "showing": "Showing {{start}} to {{end}} of {{total}} entries",
+    "pageOf": "Page {{current}} of {{total}}",
     "previous": "Previous",
     "next": "Next",
     "first": "First",
@@ -51,5 +52,11 @@
     "mass": "Mass",
     "gender": "Gender",
     "noResidents": "No known residents for this planet"
+  },
+  "dataTable": {
+    "filteredItems": "Showing {{showing}} of {{filtered}} filtered items (from {{total}} total)"
+  },
+  "footer": {
+    "forceBeWithYou": "May the Force be with you"
   }
 }

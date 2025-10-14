@@ -38,7 +38,8 @@
     "spanish": "Español"
   },
   "pagination": {
-    "showing": "Mostrando {{start}} a {{end}} de {{total}} entradas",
+    "showing": "Mostrando {{start}} a {{end}} de {{total}} itens",
+    "pageOf": "Página {{current}} de {{total}}",
     "previous": "Anterior",
     "next": "Próximo",
     "first": "Primeiro",
@@ -51,5 +52,11 @@
     "mass": "Massa",
     "gender": "Gênero",
     "noResidents": "Nenhum habitante conhecido para este planeta"
+  },
+  "dataTable": {
+    "filteredItems": "Mostrando {{showing}} de {{filtered}} itens filtrados (de {{total}} total)"
+  },
+  "footer": {
+    "forceBeWithYou": "Que a Força esteja com você"
   }
 }

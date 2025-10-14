@@ -172,8 +172,11 @@ export const DataTable = <T extends object>({
       <div className="flex justify-between items-center mb-6">
         <h2 className="sw-title">{title}</h2>
         <div className="text-sm text-gray-400">
-          Showing {paginatedData.length} of {filteredAndSortedData.length}{" "}
-          filtered items (from {data.length} total)
+          {t("dataTable.filteredItems", {
+            showing: paginatedData.length,
+            filtered: filteredAndSortedData.length,
+            total: data.length,
+          })}
         </div>
       </div>
 

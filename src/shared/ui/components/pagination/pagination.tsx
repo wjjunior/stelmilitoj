@@ -1,4 +1,5 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { PAGINATION, UI_CONSTANTS } from "../../../lib";
 
 export interface PaginationProps {
@@ -24,6 +25,8 @@ export const Pagination = ({
   maxVisiblePages = PAGINATION.DEFAULT_MAX_VISIBLE_PAGES,
   className = "",
 }: PaginationProps) => {
+  const { t } = useTranslation();
+
   if (totalPages <= PAGINATION.DEFAULT_PAGE) return null;
 
   const getVisiblePages = (): number[] => {
@@ -130,11 +133,18 @@ export const Pagination = ({
       {showInfo && (
         <div className="text-center">
           <span className="sw-pagination-info">
-            Page {currentPage} of {totalPages}
+            {t("pagination.pageOf", {
+              current: currentPage,
+              total: totalPages,
+            })}
           </span>
           <div className={`mt-${UI_CONSTANTS.SPACING.SMALL}`}>
             <small className="text-slate-400">
-              Showing {startItem}-{endItem} of {totalItems} items
+              {t("pagination.showing", {
+                start: startItem,
+                end: endItem,
+                total: totalItems,
+              })}
             </small>
           </div>
         </div>
