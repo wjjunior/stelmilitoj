@@ -1,5 +1,5 @@
-import { apiClient } from "./config";
-import type { Resident } from "../types";
+import { apiClient } from "@/shared/api/config";
+import type { Resident } from "@/shared/types";
 
 export const residentsApi = {
   getByUrl: async (url: string): Promise<Resident> => {

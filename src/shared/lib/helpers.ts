@@ -4,7 +4,7 @@ import {
   isNaN as isNaNValue,
   parseInt as parseInteger,
 } from "lodash";
-import { POPULATION_FORMATTING } from "./constants";
+import { POPULATION_FORMATTING } from "@/shared/lib/constants";
 
 interface PopulationFormatter {
   threshold: number;

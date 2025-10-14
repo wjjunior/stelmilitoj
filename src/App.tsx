@@ -1,5 +1,5 @@
-import { QueryProvider } from "./app/providers";
-import { DashboardPage } from "./pages/dashboard";
+import { QueryProvider } from "@/app/providers";
+import { DashboardPage } from "@/pages/dashboard";
 
 function App() {
   return (

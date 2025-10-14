@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { PlanetsTable, ResidentsModal } from "../../../features/planets-table";
-import { Header, Footer } from "../../../shared/ui/components";
-import type { Planet } from "../../../shared/types";
+import { PlanetsTable, ResidentsModal } from "@/features/planets-table";
+import { Header, Footer } from "@/shared/ui/components";
+import type { Planet } from "@/shared/types";
 
 export const DashboardPage = () => {
   const [selectedPlanet, setSelectedPlanet] = useState<Planet | null>(null);

@@ -4,7 +4,7 @@ import { ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
 import { filter, every, sortBy, toLower, includes } from "lodash";
 import { SearchableMultiSelect } from "../searchable-multi-select";
 import { Pagination } from "../pagination";
-import { PAGINATION, SORT_DIRECTION, type SortDirection } from "../../../lib";
+import { PAGINATION, SORT_DIRECTION, type SortDirection } from "@/shared/lib";
 import type { DataTableProps, SortConfig, TableFilter } from "./types";
 
 export const DataTable = <T extends object>({

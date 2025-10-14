@@ -1,13 +1,9 @@
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  useAllPlanets,
-  formatPopulation,
-  PAGINATION,
-} from "../../../shared/lib";
-import { DataTable } from "../../../shared/ui/components";
-import type { Planet } from "../../../shared/types";
-import type { TableColumn, TableFilter } from "../../../shared/ui/components";
+import { useAllPlanets, formatPopulation, PAGINATION } from "@/shared/lib";
+import { DataTable } from "@/shared/ui/components";
+import type { Planet } from "@/shared/types";
+import type { TableColumn, TableFilter } from "@/shared/ui/components";
 
 interface PlanetsTableProps {
   onPlanetClick?: (planet: Planet) => void;

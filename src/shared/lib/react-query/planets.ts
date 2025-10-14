@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { planetsApi } from "../../api";
-import { cacheKeys, CACHE_TIME, STALE_TIME } from "../constants";
+import { planetsApi } from "@/shared/api";
+import { cacheKeys, CACHE_TIME, STALE_TIME } from "@/shared/lib/constants";
 
 export const usePlanets = (page: number = 1) => {
   return useQuery({

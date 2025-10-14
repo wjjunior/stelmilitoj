@@ -1,5 +1,5 @@
-import { apiClient } from "./config";
-import type { ApiResponse, Planet } from "../types";
+import { apiClient } from "@/shared/api/config";
+import type { ApiResponse, Planet } from "@/shared/types";
 
 export const planetsApi = {
   getAll: async (page = 1): Promise<ApiResponse<Planet>> => {

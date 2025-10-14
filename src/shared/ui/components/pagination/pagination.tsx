@@ -1,6 +1,6 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { PAGINATION, UI_CONSTANTS } from "../../../lib";
+import { PAGINATION, UI_CONSTANTS } from "@/shared/lib";
 
 export interface PaginationProps {
   currentPage: number;

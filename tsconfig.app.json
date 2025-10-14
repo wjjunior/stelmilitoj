@@ -16,6 +16,27 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Path mapping */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@/features/*": ["src/features/*"],
+      "@/shared/*": ["src/shared/*"],
+      "@/pages/*": ["src/pages/*"],
+      "@/app/*": ["src/app/*"],
+      "@/ui/*": ["src/shared/ui/*"],
+      "@/lib/*": ["src/shared/lib/*"],
+      "@/types/*": ["src/shared/types/*"],
+      "@/api/*": ["src/shared/api/*"],
+      "@/components/*": ["src/shared/ui/components/*"],
+      "@/hooks/*": ["src/shared/lib/react-query/*"],
+      "@/lib": ["src/shared/lib/index"],
+      "@/components": ["src/shared/ui/components/index"],
+      "@/types": ["src/shared/types/index"],
+      "@/api": ["src/shared/api/index"],
+      "@/hooks": ["src/shared/lib/react-query/index"]
+    },
+
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,

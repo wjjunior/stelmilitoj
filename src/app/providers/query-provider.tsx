@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { CACHE_TIME, STALE_TIME } from "../../shared/lib/constants";
+import { CACHE_TIME, STALE_TIME } from "@/shared/lib/constants";
 
 const queryClient = new QueryClient({
   defaultOptions: {
