@@ -1,5 +1,6 @@
 export { Header } from "./header";
 export { Footer } from "./footer";
+export { LanguageSelector } from "./language-selector";
 export { Pagination } from "./pagination";
 export type { PaginationProps } from "./pagination";
 export { SearchableMultiSelect } from "./searchable-multi-select/index";

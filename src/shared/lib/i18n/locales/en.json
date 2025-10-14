@@ -1,0 +1,47 @@
+{
+  "app": {
+    "title": "Star Wars Galaxy Explorer",
+    "loading": "Loading...",
+    "error": "An error occurred"
+  },
+  "common": {
+    "all": "All"
+  },
+  "planets": {
+    "title": "Planets",
+    "name": "Name",
+    "climate": "Climate",
+    "terrain": "Terrain",
+    "population": "Population",
+    "diameter": "Diameter",
+    "residents": "Residents",
+    "residentsCount": "{{count}} known",
+    "unknown": "Unknown",
+    "emptyMessage": "The galaxy appears to be empty. This is most unusual.",
+    "filters": {
+      "climate": {
+        "label": "Climate",
+        "placeholder": "Select climates...",
+        "searchPlaceholder": "Search climates..."
+      },
+      "terrain": {
+        "label": "Terrain",
+        "placeholder": "Select terrains...",
+        "searchPlaceholder": "Search terrains..."
+      }
+    }
+  },
+  "language": {
+    "select": "Select Language",
+    "english": "English",
+    "portuguese": "Português",
+    "spanish": "Español"
+  },
+  "pagination": {
+    "showing": "Showing {{start}} to {{end}} of {{total}} entries",
+    "previous": "Previous",
+    "next": "Next",
+    "first": "First",
+    "last": "Last"
+  }
+}

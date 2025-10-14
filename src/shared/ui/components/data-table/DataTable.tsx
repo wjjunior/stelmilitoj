@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
 import { filter, every, sortBy, toLower, includes } from "lodash";
 import { SearchableMultiSelect } from "../searchable-multi-select";
@@ -21,6 +22,7 @@ export const DataTable = <T extends object>({
   rowClassName,
   title = "Data Table",
 }: DataTableProps<T>) => {
+  const { t } = useTranslation();
   const [sortConfig, setSortConfig] = useState<SortConfig | null>(null);
   const [activeFilters, setActiveFilters] = useState<Record<string, unknown>>(
     {}
@@ -118,7 +120,7 @@ export const DataTable = <T extends object>({
             }
             className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent"
           >
-            <option value="">All</option>
+            <option value="">{t("common.all")}</option>
             {filter.options?.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
@@ -151,7 +153,7 @@ export const DataTable = <T extends object>({
     return (
       <div className="sw-loading">
         <div className="sw-loading-spinner"></div>
-        <span>Loading data...</span>
+        <span>{t("app.loading")}</span>
       </div>
     );
   }
@@ -159,7 +161,7 @@ export const DataTable = <T extends object>({
   if (error) {
     return (
       <div className="sw-error">
-        <h3>Error Loading Data</h3>
+        <h3>{t("app.error")}</h3>
         <p>{error}</p>
       </div>
     );

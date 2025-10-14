@@ -1,0 +1,47 @@
+{
+  "app": {
+    "title": "Explorador de la Galaxia Star Wars",
+    "loading": "Cargando...",
+    "error": "Ocurrió un error"
+  },
+  "common": {
+    "all": "Todos"
+  },
+  "planets": {
+    "title": "Planetas",
+    "name": "Nombre",
+    "climate": "Clima",
+    "terrain": "Terreno",
+    "population": "Población",
+    "diameter": "Diámetro",
+    "residents": "Habitantes",
+    "residentsCount": "{{count}} conocidos",
+    "unknown": "Desconocido",
+    "emptyMessage": "La galaxia parece estar vacía. Esto es muy inusual.",
+    "filters": {
+      "climate": {
+        "label": "Clima",
+        "placeholder": "Seleccionar climas...",
+        "searchPlaceholder": "Buscar climas..."
+      },
+      "terrain": {
+        "label": "Terreno",
+        "placeholder": "Seleccionar terrenos...",
+        "searchPlaceholder": "Buscar terrenos..."
+      }
+    }
+  },
+  "language": {
+    "select": "Seleccionar Idioma",
+    "english": "English",
+    "portuguese": "Português",
+    "spanish": "Español"
+  },
+  "pagination": {
+    "showing": "Mostrando {{start}} a {{end}} de {{total}} entradas",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "first": "Primero",
+    "last": "Último"
+  }
+}

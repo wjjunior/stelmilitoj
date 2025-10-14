@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   useAllPlanets,
   formatPopulation,
@@ -13,6 +14,7 @@ interface PlanetsTableProps {
 }
 
 export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
+  const { t } = useTranslation();
   const { data: allPlanets = [], isLoading, error } = useAllPlanets();
   const [currentPage, setCurrentPage] = useState<number>(
     PAGINATION.DEFAULT_PAGE
@@ -22,7 +24,7 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
     () => [
       {
         key: "name",
-        label: "Name",
+        label: t("planets.name"),
         sortable: true,
         render: (value) => (
           <strong className="text-yellow-400">{String(value)}</strong>
@@ -30,41 +32,41 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
       },
       {
         key: "climate",
-        label: "Climate",
+        label: t("planets.climate"),
         sortable: false,
       },
       {
         key: "terrain",
-        label: "Terrain",
+        label: t("planets.terrain"),
         sortable: false,
       },
       {
         key: "population",
-        label: "Population",
+        label: t("planets.population"),
         sortable: true,
         render: (value) => formatPopulation(String(value)),
       },
       {
         key: "diameter",
-        label: "Diameter",
+        label: t("planets.diameter"),
         sortable: true,
         render: (value) =>
           String(value) === "unknown"
-            ? "Unknown"
+            ? t("planets.unknown")
             : `${parseInt(String(value), 10).toLocaleString()} km`,
       },
       {
         key: "residents",
-        label: "Residents",
+        label: t("planets.residents"),
         sortable: false,
         render: (value) => (
           <span className="text-yellow-400">
-            {(value as string[]).length} known
+            {t("planets.residentsCount", { count: (value as string[]).length })}
           </span>
         ),
       },
     ],
-    []
+    [t]
   );
 
   const filters: TableFilter<Planet>[] = useMemo(() => {
@@ -87,22 +89,22 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
     return [
       {
         key: "climate",
-        label: "Climate",
+        label: t("planets.filters.climate.label"),
         type: "multi-select",
         options: climateOptions,
-        placeholder: "Select climates...",
-        searchPlaceholder: "Search climates...",
+        placeholder: t("planets.filters.climate.placeholder"),
+        searchPlaceholder: t("planets.filters.climate.searchPlaceholder"),
       },
       {
         key: "terrain",
-        label: "Terrain",
+        label: t("planets.filters.terrain.label"),
         type: "multi-select",
         options: terrainOptions,
-        placeholder: "Select terrains...",
-        searchPlaceholder: "Search terrains...",
+        placeholder: t("planets.filters.terrain.placeholder"),
+        searchPlaceholder: t("planets.filters.terrain.searchPlaceholder"),
       },
     ];
-  }, [allPlanets]);
+  }, [allPlanets, t]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -114,7 +116,7 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
       columns={columns}
       filters={filters}
       onRowClick={onPlanetClick}
-      title="Planets"
+      title={t("planets.title")}
       pagination={{
         currentPage,
         totalPages: Math.ceil(allPlanets.length / PAGINATION.ITEMS_PER_PAGE),
@@ -127,7 +129,7 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
       }}
       loading={isLoading}
       error={error ? String(error) : undefined}
-      emptyMessage="The galaxy appears to be empty. This is most unusual."
+      emptyMessage={t("planets.emptyMessage")}
     />
   );
 };
