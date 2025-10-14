@@ -45,13 +45,24 @@
     "first": "Primero",
     "last": "Último"
   },
+  "charts": {
+    "noData": "No hay datos para mostrar"
+  },
   "residents": {
     "modalTitle": "Habitantes de {{planetName}}",
     "name": "Nombre",
     "height": "Altura",
     "mass": "Masa",
     "gender": "Género",
-    "noResidents": "No hay habitantes conocidos para este planeta"
+    "noResidents": "No hay habitantes conocidos para este planeta",
+    "genders": {
+      "male": "Masculino",
+      "female": "Femenino",
+      "hermaphrodite": "Hermafrodita",
+      "none": "Ninguno",
+      "na": "N/D",
+      "unknown": "Desconocido"
+    }
   },
   "dataTable": {
     "filteredItems": "Mostrando {{showing}} de {{filtered}} elementos filtrados (de {{total}} total)"

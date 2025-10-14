@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import { useResidents } from "../../../lib/react-query";
@@ -6,6 +6,8 @@ import { PAGINATION } from "../../../lib";
 import { DataTable } from "../data-table";
 import type { Planet, Resident } from "../../../types";
 import type { TableColumn } from "../data-table";
+import { Charts } from "..";
+import { groupBy, map as lodashMap, toNumber } from "lodash";
 
 interface ResidentsModalProps {
   planet: Planet | null;
@@ -31,8 +33,6 @@ export const ResidentsModal = ({
   useEffect(() => {
     setCurrentPage(PAGINATION.DEFAULT_PAGE);
   }, [planet?.url]);
-
-  if (!isOpen || !planet) return null;
 
   const columns: TableColumn<Resident>[] = [
     {
@@ -70,6 +70,56 @@ export const ResidentsModal = ({
     },
   ];
 
+  const genderData = useMemo(() => {
+    const normalize = (g: string | undefined) => {
+      const v = (g || "unknown").toLowerCase();
+      if (v === "n/a") return "na";
+      if (v === "unknown") return "unknown";
+      return v;
+    };
+    const groups = groupBy(residents, (r) => normalize(r.gender));
+    return lodashMap(groups, (items, key) => ({
+      name: t(`residents.genders.${key}`),
+      value: items.length,
+    }));
+  }, [residents, t]);
+
+  const heightData = useMemo(() => {
+    return residents
+      .map((r) => ({ name: r.name, height: toNumber(r.height) }))
+      .filter((r) => !Number.isNaN(r.height));
+  }, [residents]);
+
+  if (!isOpen || !planet) return null;
+
+  const ChartSection = ({
+    title,
+    loading,
+    hasData,
+    children,
+  }: {
+    title: string;
+    loading: boolean;
+    hasData: boolean;
+    children: React.ReactNode;
+  }) => (
+    <div>
+      <h3 className="sw-title mb-4">{title}</h3>
+      {loading ? (
+        <div className="sw-loading py-10">
+          <div className="sw-loading-spinner"></div>
+          <span>{t("app.loading")}</span>
+        </div>
+      ) : hasData ? (
+        children
+      ) : (
+        <div className="text-center text-gray-400 py-10">
+          {t("charts.noData")}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div
       className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
@@ -91,7 +141,7 @@ export const ResidentsModal = ({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-6 space-y-8">
           <div className="max-h-[calc(90vh-120px)]">
             <DataTable
               data={residents}
@@ -112,6 +162,24 @@ export const ResidentsModal = ({
               }}
             />
           </div>
+
+          <ChartSection
+            title={t("residents.gender")}
+            loading={isLoading}
+            hasData={genderData.length > 0}
+          >
+            <Charts.PieChart data={genderData} />
+          </ChartSection>
+
+          <ChartSection
+            title={t("residents.height")}
+            loading={isLoading}
+            hasData={heightData.length > 0}
+          >
+            <Charts.BarChart
+              data={heightData.map((d) => ({ name: d.name, value: d.height }))}
+            />
+          </ChartSection>
         </div>
       </div>
     </div>
