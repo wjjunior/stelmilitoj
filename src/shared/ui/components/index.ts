@@ -15,3 +15,4 @@ export type {
 } from "./data-table";
 export * as Charts from "./charts";
 export { MetricsCard } from "./metrics-card";
+export { ShareUrlButton } from "./share-url-button";

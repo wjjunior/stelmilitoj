@@ -1,7 +1,13 @@
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useAllPlanets, formatPopulation, PAGINATION } from "@/shared/lib";
+import {
+  useAllPlanets,
+  formatPopulation,
+  PAGINATION,
+  type SortDirection,
+} from "@/shared/lib";
 import { DataTable } from "@/shared/ui/components";
+import { useURLState } from "@/shared/lib/hooks/use-url-state";
 import type { Planet } from "@/shared/types";
 import type { TableColumn, TableFilter } from "@/shared/ui/components";
 
@@ -11,10 +17,24 @@ interface PlanetsTableProps {
 
 export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
   const { t } = useTranslation();
+  const { updateURLState, getValue } = useURLState();
   const { data: allPlanets = [], isLoading, error } = useAllPlanets();
-  const [currentPage, setCurrentPage] = useState<number>(
-    PAGINATION.DEFAULT_PAGE
+
+  const currentPage = (getValue("page") as number) || PAGINATION.DEFAULT_PAGE;
+  const activeFilters = useMemo(
+    () => ({
+      climate: (getValue("filters.climate") as string[]) || [],
+      terrain: (getValue("filters.terrain") as string[]) || [],
+    }),
+    [getValue]
   );
+
+  const sortConfig = useMemo(() => {
+    const field = getValue("sort.field") as string;
+    const direction = getValue("sort.direction") as "asc" | "desc";
+
+    return field && direction ? { field, direction } : undefined;
+  }, [getValue]);
 
   const columns: TableColumn<Planet>[] = useMemo(
     () => [
@@ -118,7 +138,27 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
   }, [allPlanets, t]);
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+    updateURLState({
+      page,
+    });
+  };
+
+  const handleFilterChange = (filters: Record<string, unknown>) => {
+    updateURLState({
+      filters: {
+        climate: (filters.climate as string[]) || [],
+        terrain: (filters.terrain as string[]) || [],
+      },
+    });
+  };
+
+  const handleSort = (field: string, direction: SortDirection) => {
+    updateURLState({
+      sort: {
+        field,
+        direction,
+      },
+    });
   };
 
   return (
@@ -127,11 +167,13 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
       columns={columns}
       filters={filters}
       onRowClick={onPlanetClick}
+      onFilter={handleFilterChange}
+      onSort={handleSort}
       title={t("planets.title")}
+      initialFilters={activeFilters}
+      initialSort={sortConfig}
       pagination={{
         currentPage,
-        totalPages: Math.ceil(allPlanets.length / PAGINATION.ITEMS_PER_PAGE),
-        totalItems: allPlanets.length,
         itemsPerPage: PAGINATION.ITEMS_PER_PAGE,
         onPageChange: handlePageChange,
         showInfo: true,

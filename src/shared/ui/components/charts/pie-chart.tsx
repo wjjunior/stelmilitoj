@@ -89,7 +89,7 @@ export const PieChart = ({
           </div>
 
           {showLegend && (
-            <div className="w-full lg:w-48 mt-4 lg:mt-0 flex-shrink-0">
+            <div className="hidden lg:block w-48 mt-0 flex-shrink-0">
               <div className="space-y-2">
                 {data.map((d, index) => (
                   <div

@@ -24,8 +24,8 @@ export interface SortConfig {
 
 export interface PaginationConfig {
   currentPage: number;
-  totalPages: number;
-  totalItems: number;
+  totalPages?: number;
+  totalItems?: number;
   itemsPerPage: number;
   onPageChange: (page: number) => void;
   showInfo?: boolean;
@@ -47,4 +47,6 @@ export interface DataTableProps<T = object> {
   className?: string;
   rowClassName?: (item: T, index: number) => string;
   title?: string;
+  initialFilters?: Record<string, unknown>;
+  initialSort?: SortConfig | null;
 }

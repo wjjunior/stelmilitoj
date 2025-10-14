@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import { useResidents } from "@/shared/lib/react-query";
 import { PAGINATION } from "@/shared/lib";
 import { DataTable } from "@/shared/ui/components/data-table";
+import { useURLState } from "@/shared/lib/hooks/use-url-state";
 import type { Planet, Resident } from "@/shared/types";
 import type { TableColumn } from "@/shared/ui/components/data-table";
-import { Charts, MetricsCard } from "@/shared/ui/components";
+import { Charts, MetricsCard, ShareUrlButton } from "@/shared/ui/components";
 import { groupBy, map as lodashMap, toNumber, compact, mean } from "lodash";
 
 interface ResidentsModalProps {
@@ -21,18 +22,40 @@ export const ResidentsModal = ({
   onClose,
 }: ResidentsModalProps) => {
   const { t } = useTranslation();
-  const [currentPage, setCurrentPage] = useState<number>(
-    PAGINATION.DEFAULT_PAGE
-  );
+  const { updateURLState, getValue } = useURLState();
+
+  const currentPage =
+    (getValue("modal.page") as number) || PAGINATION.DEFAULT_PAGE;
+
   const {
     data: residents = [],
     isLoading,
     error,
   } = useResidents(planet?.residents || []);
 
+  const handlePageChange = useCallback(
+    (page: number) => {
+      updateURLState({
+        modal: {
+          page,
+        },
+      });
+    },
+    [updateURLState]
+  );
+
   useEffect(() => {
-    setCurrentPage(PAGINATION.DEFAULT_PAGE);
-  }, [planet?.url]);
+    if (planet?.url) {
+      const currentModalPage = getValue("modal.page");
+      if (!currentModalPage) {
+        updateURLState({
+          modal: {
+            page: 1,
+          },
+        });
+      }
+    }
+  }, [planet?.url, getValue, updateURLState]);
 
   const columns: TableColumn<Resident>[] = [
     {
@@ -105,6 +128,20 @@ export const ResidentsModal = ({
     };
   }, [residents]);
 
+  const paginationConfig = useMemo(
+    () => ({
+      currentPage,
+      totalPages: Math.ceil(residents.length / 5) || 1,
+      totalItems: residents.length,
+      itemsPerPage: 5,
+      onPageChange: handlePageChange,
+      showInfo: true,
+      showFirstLast: false,
+      maxVisiblePages: PAGINATION.COMPACT_MAX_VISIBLE_PAGES,
+    }),
+    [currentPage, residents.length, handlePageChange]
+  );
+
   if (!isOpen || !planet) return null;
 
   const ChartSection = ({
@@ -150,12 +187,15 @@ export const ResidentsModal = ({
           <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-yellow-400 truncate pr-2">
             {t("residents.modalTitle", { planetName: planet.name })}
           </h2>
-          <button
-            onClick={onClose}
-            className="text-gray-400 hover:text-white transition-colors p-1 sm:p-2 flex-shrink-0"
-          >
-            <X className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <ShareUrlButton />
+            <button
+              onClick={onClose}
+              className="text-gray-400 hover:text-white transition-colors p-1 sm:p-2"
+            >
+              <X className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 sm:space-y-8 pb-16 sm:pb-20">
@@ -173,16 +213,7 @@ export const ResidentsModal = ({
               loading={isLoading}
               error={error ? String(error) : undefined}
               emptyMessage={t("residents.noResidents")}
-              pagination={{
-                currentPage,
-                totalPages: Math.ceil(residents.length / 5) || 1,
-                totalItems: residents.length,
-                itemsPerPage: 5,
-                onPageChange: setCurrentPage,
-                showInfo: true,
-                showFirstLast: false,
-                maxVisiblePages: PAGINATION.COMPACT_MAX_VISIBLE_PAGES,
-              }}
+              pagination={paginationConfig}
             />
           </div>
 

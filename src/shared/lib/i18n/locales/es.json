@@ -5,7 +5,10 @@
     "error": "Ocurrió un error"
   },
   "common": {
-    "all": "Todos"
+    "all": "Todos",
+    "share": "Compartir",
+    "shareUrl": "Copiar URL compartible",
+    "copied": "¡Copiado!"
   },
   "planets": {
     "title": "Planetas",

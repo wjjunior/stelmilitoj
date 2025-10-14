@@ -21,12 +21,20 @@ export const DataTable = <T extends object>({
   className = "",
   rowClassName,
   title = "Data Table",
+  initialFilters = {},
+  initialSort = undefined,
 }: DataTableProps<T>) => {
   const { t } = useTranslation();
-  const [sortConfig, setSortConfig] = useState<SortConfig | null>(null);
-  const [activeFilters, setActiveFilters] = useState<Record<string, unknown>>(
-    {}
-  );
+  const [userSortConfig, setUserSortConfig] = useState<SortConfig | null>(null);
+  const [userActiveFilters, setUserActiveFilters] = useState<
+    Record<string, unknown>
+  >({});
+
+  const sortConfig = userSortConfig || initialSort || null;
+  const activeFilters =
+    Object.keys(userActiveFilters).length > 0
+      ? userActiveFilters
+      : initialFilters;
 
   const filteredAndSortedData = useMemo(() => {
     let filtered = filter(data, (item) => {
@@ -39,9 +47,17 @@ export const DataTable = <T extends object>({
         const itemValueStr = String(itemValue);
 
         if (Array.isArray(value)) {
-          return value.some((filterValue) =>
-            includes(toLower(itemValueStr), toLower(String(filterValue)))
-          );
+          return value.some((filterValue) => {
+            const filterStr = toLower(String(filterValue));
+            const itemStr = toLower(itemValueStr);
+
+            if (key === "climate" || key === "terrain") {
+              const itemValues = itemStr.split(", ").map((v) => v.trim());
+              return itemValues.some((itemVal) => itemVal === filterStr);
+            }
+
+            return includes(itemStr, filterStr);
+          });
         }
 
         return includes(toLower(itemValueStr), toLower(String(value)));
@@ -77,13 +93,13 @@ export const DataTable = <T extends object>({
         : SORT_DIRECTION.ASC;
 
     const newSortConfig: SortConfig = { field, direction: newDirection };
-    setSortConfig(newSortConfig);
+    setUserSortConfig(newSortConfig);
     onSort?.(field, newDirection);
   };
 
   const handleFilterChange = (filterKey: string, value: unknown) => {
     const newFilters = { ...activeFilters, [filterKey]: value };
-    setActiveFilters(newFilters);
+    setUserActiveFilters(newFilters);
     onFilter?.(newFilters);
   };
 
@@ -269,10 +285,11 @@ export const DataTable = <T extends object>({
       {pagination && filteredAndSortedData.length > 0 && (
         <Pagination
           currentPage={pagination.currentPage}
-          totalPages={Math.ceil(
-            filteredAndSortedData.length / pagination.itemsPerPage
-          )}
-          totalItems={filteredAndSortedData.length}
+          totalPages={
+            pagination.totalPages ??
+            Math.ceil(filteredAndSortedData.length / pagination.itemsPerPage)
+          }
+          totalItems={pagination.totalItems ?? filteredAndSortedData.length}
           itemsPerPage={pagination.itemsPerPage}
           onPageChange={pagination.onPageChange}
           showInfo={pagination.showInfo}
