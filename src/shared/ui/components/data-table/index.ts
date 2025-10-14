@@ -1,0 +1,8 @@
+export { DataTable } from "./DataTable";
+export type {
+  DataTableProps,
+  TableColumn,
+  TableFilter,
+  SortConfig,
+  PaginationConfig,
+} from "./types";

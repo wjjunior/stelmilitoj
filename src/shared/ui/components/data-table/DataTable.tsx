@@ -1,0 +1,272 @@
+import { useState, useMemo } from "react";
+import { ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
+import { filter, every, sortBy, toLower, includes } from "lodash";
+import { SearchableMultiSelect } from "../searchable-multi-select";
+import { Pagination } from "../pagination";
+import { PAGINATION, SORT_DIRECTION, type SortDirection } from "../../../lib";
+import type { DataTableProps, SortConfig, TableFilter } from "./types";
+
+export const DataTable = <T extends object>({
+  data,
+  columns,
+  filters = [],
+  onSort,
+  onFilter,
+  onRowClick,
+  pagination,
+  loading = false,
+  error = null,
+  emptyMessage = "No data found",
+  className = "",
+  rowClassName,
+  title = "Data Table",
+}: DataTableProps<T>) => {
+  const [sortConfig, setSortConfig] = useState<SortConfig | null>(null);
+  const [activeFilters, setActiveFilters] = useState<Record<string, unknown>>(
+    {}
+  );
+
+  const filteredAndSortedData = useMemo(() => {
+    let filtered = filter(data, (item) => {
+      return every(Object.entries(activeFilters), ([key, value]) => {
+        if (!value || (Array.isArray(value) && value.length === 0)) {
+          return true;
+        }
+
+        const itemValue = (item as Record<string, unknown>)[key];
+        const itemValueStr = String(itemValue);
+
+        if (Array.isArray(value)) {
+          return value.some((filterValue) =>
+            includes(toLower(itemValueStr), toLower(String(filterValue)))
+          );
+        }
+
+        return includes(toLower(itemValueStr), toLower(String(value)));
+      });
+    });
+
+    if (sortConfig) {
+      filtered = sortBy(filtered, (item) => {
+        const value = (item as Record<string, unknown>)[sortConfig.field];
+        return typeof value === "string" ? toLower(value) : value;
+      });
+
+      if (sortConfig.direction === SORT_DIRECTION.DESC) {
+        filtered.reverse();
+      }
+    }
+
+    return filtered;
+  }, [data, activeFilters, sortConfig]);
+
+  const paginatedData = useMemo(() => {
+    if (!pagination) return filteredAndSortedData;
+
+    const startIndex = (pagination.currentPage - 1) * pagination.itemsPerPage;
+    const endIndex = startIndex + pagination.itemsPerPage;
+    return filteredAndSortedData.slice(startIndex, endIndex);
+  }, [filteredAndSortedData, pagination]);
+
+  const handleSort = (field: string) => {
+    const newDirection: SortDirection =
+      sortConfig?.field === field && sortConfig.direction === SORT_DIRECTION.ASC
+        ? SORT_DIRECTION.DESC
+        : SORT_DIRECTION.ASC;
+
+    const newSortConfig: SortConfig = { field, direction: newDirection };
+    setSortConfig(newSortConfig);
+    onSort?.(field, newDirection);
+  };
+
+  const handleFilterChange = (filterKey: string, value: unknown) => {
+    const newFilters = { ...activeFilters, [filterKey]: value };
+    setActiveFilters(newFilters);
+    onFilter?.(newFilters);
+  };
+
+  const getSortIcon = (field: string) => {
+    if (sortConfig?.field !== field)
+      return <ChevronsUpDown className="w-4 h-4" />;
+    return sortConfig.direction === SORT_DIRECTION.ASC ? (
+      <ChevronUp className="w-4 h-4" />
+    ) : (
+      <ChevronDown className="w-4 h-4" />
+    );
+  };
+
+  const renderFilter = (filter: TableFilter<T>) => {
+    switch (filter.type) {
+      case "text":
+        return (
+          <input
+            type="text"
+            value={String(activeFilters[filter.key as string] || "")}
+            onChange={(e) =>
+              handleFilterChange(filter.key as string, e.target.value)
+            }
+            placeholder={filter.placeholder}
+            className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent"
+          />
+        );
+      case "select":
+        return (
+          <select
+            value={String(activeFilters[filter.key as string] || "")}
+            onChange={(e) =>
+              handleFilterChange(filter.key as string, e.target.value)
+            }
+            className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-transparent"
+          >
+            <option value="">All</option>
+            {filter.options?.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        );
+      case "multi-select":
+        return (
+          <SearchableMultiSelect
+            options={filter.options || []}
+            selectedValues={
+              (activeFilters[filter.key as string] as string[]) || []
+            }
+            onSelectionChange={(values) =>
+              handleFilterChange(filter.key as string, values)
+            }
+            placeholder={filter.placeholder}
+            searchPlaceholder={filter.searchPlaceholder}
+            title={filter.label}
+            className="text-white"
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="sw-loading">
+        <div className="sw-loading-spinner"></div>
+        <span>Loading data...</span>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="sw-error">
+        <h3>Error Loading Data</h3>
+        <p>{error}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`sw-card ${className}`}>
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="sw-title">{title}</h2>
+        <div className="text-sm text-gray-400">
+          Showing {paginatedData.length} of {filteredAndSortedData.length}{" "}
+          filtered items (from {data.length} total)
+        </div>
+      </div>
+
+      {filters.length > 0 && (
+        <div className="mb-6 space-y-4">
+          <div className="flex flex-wrap gap-4 items-end justify-end">
+            {filters.map((filter) => (
+              <div key={filter.key as string} className="flex flex-col">
+                {filter.type !== "multi-select" && (
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                    {filter.label}
+                  </label>
+                )}
+                {renderFilter(filter)}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="overflow-x-auto">
+        <table className="sw-table">
+          <thead>
+            <tr>
+              {columns.map((column) => (
+                <th
+                  key={column.key as string}
+                  className={`${column.className || ""} ${
+                    column.sortable !== false
+                      ? "cursor-pointer hover:bg-gray-700 select-none"
+                      : ""
+                  }`}
+                  onClick={() =>
+                    column.sortable !== false &&
+                    handleSort(column.key as string)
+                  }
+                >
+                  <div className="flex items-center gap-2">
+                    {column.label}
+                    {column.sortable !== false &&
+                      getSortIcon(column.key as string)}
+                  </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {paginatedData.length > 0 ? (
+              paginatedData.map((item, index) => (
+                <tr
+                  key={index}
+                  onClick={() => onRowClick?.(item)}
+                  className={`${onRowClick ? "cursor-pointer" : ""} ${
+                    rowClassName?.(item, index) || ""
+                  }`}
+                >
+                  {columns.map((column) => (
+                    <td key={column.key as string} className={column.className}>
+                      {column.render
+                        ? column.render(item[column.key], item)
+                        : String(item[column.key] || "")}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td
+                  colSpan={columns.length}
+                  className="text-center py-8 text-gray-400"
+                >
+                  {emptyMessage}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {pagination && filteredAndSortedData.length > 0 && (
+        <Pagination
+          currentPage={pagination.currentPage}
+          totalPages={Math.ceil(
+            filteredAndSortedData.length / pagination.itemsPerPage
+          )}
+          totalItems={filteredAndSortedData.length}
+          itemsPerPage={pagination.itemsPerPage}
+          onPageChange={pagination.onPageChange}
+          showInfo={pagination.showInfo}
+          showFirstLast={pagination.showFirstLast}
+          maxVisiblePages={
+            pagination.maxVisiblePages || PAGINATION.DEFAULT_MAX_VISIBLE_PAGES
+          }
+        />
+      )}
+    </div>
+  );
+};

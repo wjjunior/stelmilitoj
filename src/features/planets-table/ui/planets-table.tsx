@@ -1,105 +1,133 @@
-import { useState } from "react";
-import { usePlanets, formatPopulation, PAGINATION } from "../../../shared/lib";
-import { Pagination } from "../../../shared/ui/components";
+import { useState, useMemo } from "react";
+import {
+  useAllPlanets,
+  formatPopulation,
+  PAGINATION,
+} from "../../../shared/lib";
+import { DataTable } from "../../../shared/ui/components";
 import type { Planet } from "../../../shared/types";
+import type { TableColumn, TableFilter } from "../../../shared/ui/components";
 
 interface PlanetsTableProps {
   onPlanetClick?: (planet: Planet) => void;
 }
 
 export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
+  const { data: allPlanets = [], isLoading, error } = useAllPlanets();
   const [currentPage, setCurrentPage] = useState<number>(
     PAGINATION.DEFAULT_PAGE
   );
-  const { data: planetsData, isLoading, error } = usePlanets(currentPage);
 
-  const currentPlanets = planetsData?.results || [];
-  const totalPages = Math.ceil(
-    (planetsData?.count || 0) / PAGINATION.ITEMS_PER_PAGE
+  const columns: TableColumn<Planet>[] = useMemo(
+    () => [
+      {
+        key: "name",
+        label: "Name",
+        sortable: true,
+        render: (value) => (
+          <strong className="text-yellow-400">{String(value)}</strong>
+        ),
+      },
+      {
+        key: "climate",
+        label: "Climate",
+        sortable: false,
+      },
+      {
+        key: "terrain",
+        label: "Terrain",
+        sortable: false,
+      },
+      {
+        key: "population",
+        label: "Population",
+        sortable: true,
+        render: (value) => formatPopulation(String(value)),
+      },
+      {
+        key: "diameter",
+        label: "Diameter",
+        sortable: true,
+        render: (value) =>
+          String(value) === "unknown"
+            ? "Unknown"
+            : `${parseInt(String(value), 10).toLocaleString()} km`,
+      },
+      {
+        key: "residents",
+        label: "Residents",
+        sortable: false,
+        render: (value) => (
+          <span className="text-yellow-400">
+            {(value as string[]).length} known
+          </span>
+        ),
+      },
+    ],
+    []
   );
+
+  const filters: TableFilter<Planet>[] = useMemo(() => {
+    const climateOptions = Array.from(
+      new Set(
+        allPlanets.flatMap((planet) =>
+          planet.climate.split(", ").map((c) => c.trim())
+        )
+      )
+    ).map((climate) => ({ value: climate, label: climate }));
+
+    const terrainOptions = Array.from(
+      new Set(
+        allPlanets.flatMap((planet) =>
+          planet.terrain.split(", ").map((t) => t.trim())
+        )
+      )
+    ).map((terrain) => ({ value: terrain, label: terrain }));
+
+    return [
+      {
+        key: "climate",
+        label: "Climate",
+        type: "multi-select",
+        options: climateOptions,
+        placeholder: "Select climates...",
+        searchPlaceholder: "Search climates...",
+      },
+      {
+        key: "terrain",
+        label: "Terrain",
+        type: "multi-select",
+        options: terrainOptions,
+        placeholder: "Select terrains...",
+        searchPlaceholder: "Search terrains...",
+      },
+    ];
+  }, [allPlanets]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
 
-  if (isLoading) {
-    return (
-      <div className="sw-loading">
-        <div className="sw-loading-spinner"></div>
-        <span>Loading planets from across the galaxy...</span>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="sw-error">
-        <h3>Error Loading Data</h3>
-        <p>
-          Unable to connect to the galactic database. Please try again later.
-        </p>
-      </div>
-    );
-  }
-
-  if (!currentPlanets || currentPlanets.length === 0) {
-    return (
-      <div className="sw-error">
-        <h3>No Planets Found</h3>
-        <p>The galaxy appears to be empty. This is most unusual.</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="sw-card">
-      <h2 className="sw-title">Planets</h2>
-
-      <div className="overflow-x-auto">
-        <table className="sw-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Climate</th>
-              <th>Terrain</th>
-              <th>Population</th>
-              <th>Residents</th>
-            </tr>
-          </thead>
-          <tbody>
-            {currentPlanets.map((planet) => (
-              <tr
-                key={planet.url}
-                onClick={() => onPlanetClick?.(planet)}
-                className={onPlanetClick ? "cursor-pointer" : ""}
-              >
-                <td>
-                  <strong className="text-yellow-400">{planet.name}</strong>
-                </td>
-                <td>{planet.climate}</td>
-                <td>{planet.terrain}</td>
-                <td>{formatPopulation(planet.population)}</td>
-                <td>
-                  <span className="text-yellow-400">
-                    {planet.residents.length} known
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        totalItems={planetsData?.count || 0}
-        itemsPerPage={PAGINATION.ITEMS_PER_PAGE}
-        onPageChange={handlePageChange}
-        showInfo={true}
-        showFirstLast={false}
-        maxVisiblePages={PAGINATION.DEFAULT_MAX_VISIBLE_PAGES}
-      />
-    </div>
+    <DataTable
+      data={allPlanets}
+      columns={columns}
+      filters={filters}
+      onRowClick={onPlanetClick}
+      title="Planets"
+      pagination={{
+        currentPage,
+        totalPages: Math.ceil(allPlanets.length / PAGINATION.ITEMS_PER_PAGE),
+        totalItems: allPlanets.length,
+        itemsPerPage: PAGINATION.ITEMS_PER_PAGE,
+        onPageChange: handlePageChange,
+        showInfo: true,
+        showFirstLast: false,
+        maxVisiblePages: PAGINATION.DEFAULT_MAX_VISIBLE_PAGES,
+      }}
+      loading={isLoading}
+      error={error ? String(error) : undefined}
+      emptyMessage="The galaxy appears to be empty. This is most unusual."
+    />
   );
 };
