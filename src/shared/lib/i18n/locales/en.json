@@ -62,7 +62,10 @@
       "none": "None",
       "na": "N/A",
       "unknown": "Unknown"
-    }
+    },
+    "averageMetrics": "Average Metrics",
+    "averageHeight": "Average Height",
+    "averageMass": "Average Mass"
   },
   "dataTable": {
     "filteredItems": "Showing {{showing}} of {{filtered}} filtered items (from {{total}} total)"

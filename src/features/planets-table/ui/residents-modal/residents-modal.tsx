@@ -6,8 +6,8 @@ import { PAGINATION } from "@/shared/lib";
 import { DataTable } from "@/shared/ui/components/data-table";
 import type { Planet, Resident } from "@/shared/types";
 import type { TableColumn } from "@/shared/ui/components/data-table";
-import { Charts } from "@/shared/ui/components";
-import { groupBy, map as lodashMap, toNumber } from "lodash";
+import { Charts, MetricsCard } from "@/shared/ui/components";
+import { groupBy, map as lodashMap, toNumber, compact, mean } from "lodash";
 
 interface ResidentsModalProps {
   planet: Planet | null;
@@ -90,6 +90,21 @@ export const ResidentsModal = ({
       .filter((r) => !Number.isNaN(r.height));
   }, [residents]);
 
+  const averageMetrics = useMemo(() => {
+    const heights = compact(
+      lodashMap(residents, (r) => toNumber(r.height))
+    ).filter((h) => !Number.isNaN(h));
+
+    const masses = compact(
+      lodashMap(residents, (r) => toNumber(r.mass))
+    ).filter((m) => !Number.isNaN(m));
+
+    return {
+      averageHeight: heights.length > 0 ? mean(heights) : undefined,
+      averageMass: masses.length > 0 ? mean(masses) : undefined,
+    };
+  }, [residents]);
+
   if (!isOpen || !planet) return null;
 
   const ChartSection = ({
@@ -144,6 +159,12 @@ export const ResidentsModal = ({
         </div>
 
         <div className="flex-1 overflow-y-auto p-6 space-y-8 pb-20">
+          <MetricsCard
+            averageHeight={averageMetrics.averageHeight}
+            averageMass={averageMetrics.averageMass}
+            loading={isLoading}
+          />
+
           <div className="max-h-[calc(90vh-120px)]">
             <DataTable
               data={residents}

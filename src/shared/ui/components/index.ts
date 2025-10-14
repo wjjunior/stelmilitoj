@@ -14,3 +14,4 @@ export type {
   PaginationConfig,
 } from "./data-table";
 export * as Charts from "./charts";
+export { MetricsCard } from "./metrics-card";

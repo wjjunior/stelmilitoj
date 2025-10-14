@@ -62,7 +62,10 @@
       "none": "Nenhum",
       "na": "N/D",
       "unknown": "Desconhecido"
-    }
+    },
+    "averageMetrics": "Métricas Médias",
+    "averageHeight": "Altura Média",
+    "averageMass": "Massa Média"
   },
   "dataTable": {
     "filteredItems": "Mostrando {{showing}} de {{filtered}} itens filtrados (de {{total}} total)"
