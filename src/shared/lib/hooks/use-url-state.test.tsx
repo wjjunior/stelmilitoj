@@ -12,12 +12,14 @@ describe("useURLState", () => {
     vi.clearAllMocks();
   });
 
-  it("should initialize with empty state", () => {
+  it("should initialize with available methods", () => {
     const { result } = renderHook(() => useURLState(), {
       wrapper: TestWrapper,
     });
 
-    expect(result.current.urlState).toEqual({});
+    expect(typeof result.current.updateURLState).toBe("function");
+    expect(typeof result.current.getValue).toBe("function");
+    expect(typeof result.current.copyShareableURL).toBe("function");
   });
 
   it("should parse simple string values", () => {
@@ -81,20 +83,19 @@ describe("useURLState", () => {
     ]);
   });
 
-  it("should set and get values", () => {
+  it("should update and get values", () => {
     const { result } = renderHook(() => useURLState(), {
       wrapper: TestWrapper,
     });
 
     act(() => {
-      result.current.setValue("testKey", "testValue");
+      result.current.updateURLState({ testKey: "testValue" });
     });
 
     expect(result.current.getValue("testKey")).toBe("testValue");
-    expect(result.current.hasValue("testKey")).toBe(true);
   });
 
-  it("should set and get array values", () => {
+  it("should update and get array values", () => {
     const { result } = renderHook(() => useURLState(), {
       wrapper: TestWrapper,
     });
@@ -102,78 +103,22 @@ describe("useURLState", () => {
     const testArray = ["item1", "item2", "item3"];
 
     act(() => {
-      result.current.setValue("items", testArray);
+      result.current.updateURLState({ items: testArray });
     });
 
     expect(result.current.getValue("items")).toEqual(testArray);
   });
 
-  it("should set and get number values", () => {
+  it("should update and get number values", () => {
     const { result } = renderHook(() => useURLState(), {
       wrapper: TestWrapper,
     });
 
     act(() => {
-      result.current.setValue("count", 42);
+      result.current.updateURLState({ count: 42 });
     });
 
     expect(result.current.getValue("count")).toBe(42);
-  });
-
-  it("should remove values", () => {
-    const { result } = renderHook(() => useURLState(), {
-      wrapper: ({ children }) => (
-        <MemoryRouter initialEntries={["/test?key1=value1&key2=value2"]}>
-          {children}
-        </MemoryRouter>
-      ),
-    });
-
-    act(() => {
-      result.current.removeValue("key1");
-    });
-
-    expect(result.current.hasValue("key1")).toBe(false);
-    expect(result.current.hasValue("key2")).toBe(true);
-  });
-
-  it("should clear all URL state", () => {
-    const { result } = renderHook(() => useURLState(), {
-      wrapper: ({ children }) => (
-        <MemoryRouter initialEntries={["/test?key1=value1&key2=value2"]}>
-          {children}
-        </MemoryRouter>
-      ),
-    });
-
-    expect(result.current.hasValue("key1")).toBe(true);
-    expect(result.current.hasValue("key2")).toBe(true);
-
-    act(() => {
-      result.current.clearURLState();
-    });
-
-    expect(typeof result.current.clearURLState).toBe("function");
-  });
-
-  it("should clear specific keys", () => {
-    const { result } = renderHook(() => useURLState(), {
-      wrapper: ({ children }) => (
-        <MemoryRouter
-          initialEntries={["/test?key1=value1&key2=value2&key3=value3"]}
-        >
-          {children}
-        </MemoryRouter>
-      ),
-    });
-
-    act(() => {
-      result.current.clearURLState(["key1", "key2"]);
-    });
-
-    expect(result.current.hasValue("key1")).toBe(false);
-    expect(result.current.hasValue("key2")).toBe(false);
-    expect(result.current.hasValue("key3")).toBe(true);
   });
 
   it("should update URL state with nested objects", () => {
@@ -193,20 +138,6 @@ describe("useURLState", () => {
     expect(result.current.getValue("settings.theme")).toBe("dark");
   });
 
-  it("should generate shareable URL", () => {
-    const { result } = renderHook(() => useURLState(), {
-      wrapper: TestWrapper,
-    });
-
-    act(() => {
-      result.current.setValue("test", "value");
-    });
-
-    const shareableURL = result.current.getShareableURL();
-    expect(typeof shareableURL).toBe("string");
-    expect(shareableURL).toContain("localhost");
-  });
-
   it("should copy shareable URL to clipboard", async () => {
     const mockWriteText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, {
@@ -220,7 +151,7 @@ describe("useURLState", () => {
     });
 
     act(() => {
-      result.current.setValue("test", "value");
+      result.current.updateURLState({ test: "value" });
     });
 
     const success = await result.current.copyShareableURL();
@@ -246,20 +177,6 @@ describe("useURLState", () => {
     const success = await result.current.copyShareableURL();
 
     expect(success).toBe(false);
-  });
-
-  it("should handle empty and null values", () => {
-    const { result } = renderHook(() => useURLState(), {
-      wrapper: TestWrapper,
-    });
-
-    act(() => {
-      result.current.setValue("empty", "");
-      result.current.setValue("null", null);
-    });
-
-    expect(result.current.hasValue("empty")).toBe(false);
-    expect(result.current.hasValue("null")).toBe(false);
   });
 
   it("should work with default configuration", () => {

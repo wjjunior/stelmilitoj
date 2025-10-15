@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { get, set, isEmpty, isArray } from "lodash";
+import { get, set, isArray } from "lodash";
 
 export type URLState = Record<string, unknown>;
 
@@ -10,6 +10,16 @@ export interface URLStateConfig {
   arraySeparator?: string;
 }
 
+/**
+ * Hook for managing application state in URL parameters
+ *
+ * @example
+ * ```tsx
+ * const { getValue, updateURLState } = useURLState();
+ * updateURLState({ search: "luke" });
+ * const searchTerm = getValue("search");
+ * ```
+ */
 export const useURLState = (config: URLStateConfig = {}) => {
   const {
     parseArrays = true,
@@ -94,33 +104,6 @@ export const useURLState = (config: URLStateConfig = {}) => {
     [searchParams, setSearchParams, serializeValue]
   );
 
-  const clearURLState = useCallback(
-    (keys?: string[]) => {
-      const newSearchParams = new URLSearchParams(searchParams);
-
-      if (!keys || keys.length === 0) {
-        newSearchParams.forEach((_, key) => newSearchParams.delete(key));
-      } else {
-        keys.forEach((key) => {
-          const keysToDelete: string[] = [];
-
-          newSearchParams.forEach((_, paramKey) => {
-            if (paramKey === key || paramKey.startsWith(`${key}.`)) {
-              keysToDelete.push(paramKey);
-            }
-          });
-
-          keysToDelete.forEach((keyToDelete) => {
-            newSearchParams.delete(keyToDelete);
-          });
-        });
-      }
-
-      setSearchParams(newSearchParams, { replace: true });
-    },
-    [searchParams, setSearchParams]
-  );
-
   const getShareableURL = useCallback(() => {
     const url = new URL(window.location.href);
     const decodedSearch = decodeURIComponent(url.search);
@@ -144,36 +127,9 @@ export const useURLState = (config: URLStateConfig = {}) => {
     [urlState]
   );
 
-  const setValue = useCallback(
-    (path: string, value: unknown) => {
-      updateURLState(set({}, path, value));
-    },
-    [updateURLState]
-  );
-
-  const hasValue = useCallback(
-    (path: string) => {
-      return !isEmpty(get(urlState, path));
-    },
-    [urlState]
-  );
-
-  const removeValue = useCallback(
-    (path: string) => {
-      clearURLState([path]);
-    },
-    [clearURLState]
-  );
-
   return {
-    urlState,
     updateURLState,
-    clearURLState,
-    getShareableURL,
     copyShareableURL,
     getValue,
-    setValue,
-    hasValue,
-    removeValue,
   };
 };
