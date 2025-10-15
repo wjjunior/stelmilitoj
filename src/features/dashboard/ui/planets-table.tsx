@@ -1,10 +1,13 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { Star } from "lucide-react";
 import {
   useAllPlanets,
   formatPopulation,
   PAGINATION,
   type SortDirection,
+  useFavorites,
+  LocalStorageFavoritesStorage,
 } from "@/shared/lib";
 import { DataTable } from "@/shared/ui/components";
 import { useURLState } from "@/shared/lib/hooks/use-url-state";
@@ -19,6 +22,13 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
   const { t } = useTranslation();
   const { updateURLState, getValue } = useURLState();
   const { data: allPlanets = [], isLoading, error } = useAllPlanets();
+  const favoritesStorage = useMemo(
+    () => new LocalStorageFavoritesStorage(),
+    []
+  );
+  const { isFavorite, toggleFavorite } = useFavorites({
+    storage: favoritesStorage,
+  });
 
   const currentPage = (getValue("page") as number) || PAGINATION.DEFAULT_PAGE;
   const activeFilters = useMemo(
@@ -38,6 +48,34 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
 
   const columns: TableColumn<Planet>[] = useMemo(
     () => [
+      {
+        key: "favorite",
+        label: "",
+        sortable: false,
+        render: (_, planet) => (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleFavorite(planet.url);
+            }}
+            className="p-1 hover:bg-gray-700 rounded transition-colors"
+            aria-label={
+              isFavorite(planet.url)
+                ? "Remove from favorites"
+                : "Add to favorites"
+            }
+          >
+            <Star
+              size={16}
+              className={
+                isFavorite(planet.url)
+                  ? "text-yellow-400 fill-yellow-400"
+                  : "text-gray-400"
+              }
+            />
+          </button>
+        ),
+      },
       {
         key: "name",
         label: t("planets.name"),
@@ -97,7 +135,7 @@ export const PlanetsTable = ({ onPlanetClick }: PlanetsTableProps) => {
         ),
       },
     ],
-    [t]
+    [t, isFavorite, toggleFavorite]
   );
 
   const filters: TableFilter<Planet>[] = useMemo(() => {

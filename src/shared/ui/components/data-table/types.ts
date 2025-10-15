@@ -1,7 +1,7 @@
 import type { SortDirection } from "../../../lib";
 
 export interface TableColumn<T = object> {
-  key: keyof T;
+  key: keyof T | string;
   label: string;
   sortable?: boolean;
   render?: (value: unknown, item: T) => React.ReactNode;

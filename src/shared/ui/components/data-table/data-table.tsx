@@ -261,8 +261,15 @@ export const DataTable = <T extends object>({
                     >
                       <div className="text-xs sm:text-sm">
                         {column.render
-                          ? column.render(item[column.key], item)
-                          : String(item[column.key] || "")}
+                          ? column.render(
+                              column.key in item
+                                ? item[column.key as keyof T]
+                                : undefined,
+                              item
+                            )
+                          : column.key in item
+                          ? String(item[column.key as keyof T] || "")
+                          : ""}
                       </div>
                     </td>
                   ))}
