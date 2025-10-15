@@ -1,7 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { Suspense } from "react";
 import { render, screen, fireEvent, waitFor, act } from "@/test/test-utils";
 import { ResidentsModal } from "./residents-modal";
 import { mockPlanet, mockResidentsData } from "@/test/mock-data";
+
+const renderWithSuspense = (component: React.ReactElement) => {
+  return render(
+    <Suspense fallback={<div data-testid="loading-fallback">Loading...</div>}>
+      {component}
+    </Suspense>
+  );
+};
 
 vi.mock("@/shared/lib/react-query", () => ({
   useResidents: () => ({
@@ -38,27 +47,36 @@ describe("ResidentsModal", () => {
     expect(screen.queryByText("Residents of Tatooine")).not.toBeInTheDocument();
   });
 
-  it("should render modal title with planet name", () => {
-    render(
+  it("should render modal title with planet name", async () => {
+    renderWithSuspense(
       <ResidentsModal planet={mockPlanet} isOpen={true} onClose={mockOnClose} />
     );
 
-    expect(screen.getByText("Residents of Tatooine")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText("Residents of Tatooine")).toBeInTheDocument();
+    });
   });
 
-  it("should render close button", () => {
-    render(
+  it("should render close button", async () => {
+    renderWithSuspense(
       <ResidentsModal planet={mockPlanet} isOpen={true} onClose={mockOnClose} />
     );
 
-    const closeButton = screen.getByTestId("close-modal-button");
-    expect(closeButton).toBeInTheDocument();
+    await waitFor(() => {
+      const closeButton = screen.getByTestId("close-modal-button");
+      expect(closeButton).toBeInTheDocument();
+    });
   });
 
   it("should call onClose when close button is clicked", async () => {
-    render(
+    renderWithSuspense(
       <ResidentsModal planet={mockPlanet} isOpen={true} onClose={mockOnClose} />
     );
+
+    await waitFor(() => {
+      const closeButton = screen.getByTestId("close-modal-button");
+      expect(closeButton).toBeInTheDocument();
+    });
 
     const closeButton = screen.getByTestId("close-modal-button");
 
@@ -69,16 +87,18 @@ describe("ResidentsModal", () => {
     expect(mockOnClose).toHaveBeenCalledTimes(1);
   });
 
-  it("should render share URL button", () => {
-    render(
+  it("should render share URL button", async () => {
+    renderWithSuspense(
       <ResidentsModal planet={mockPlanet} isOpen={true} onClose={mockOnClose} />
     );
 
-    expect(screen.getByTestId("share-url-button")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByTestId("share-url-button")).toBeInTheDocument();
+    });
   });
 
   it("should render data table with correct columns", async () => {
-    render(
+    renderWithSuspense(
       <ResidentsModal planet={mockPlanet} isOpen={true} onClose={mockOnClose} />
     );
 
@@ -93,7 +113,7 @@ describe("ResidentsModal", () => {
   });
 
   it("should render residents data in the table", async () => {
-    render(
+    renderWithSuspense(
       <ResidentsModal planet={mockPlanet} isOpen={true} onClose={mockOnClose} />
     );
 
@@ -105,7 +125,7 @@ describe("ResidentsModal", () => {
   });
 
   it("should render metrics card with average height and mass", async () => {
-    render(
+    renderWithSuspense(
       <ResidentsModal planet={mockPlanet} isOpen={true} onClose={mockOnClose} />
     );
 
@@ -117,7 +137,7 @@ describe("ResidentsModal", () => {
   });
 
   it("should render gender pie chart", async () => {
-    render(
+    renderWithSuspense(
       <ResidentsModal planet={mockPlanet} isOpen={true} onClose={mockOnClose} />
     );
 
@@ -128,7 +148,7 @@ describe("ResidentsModal", () => {
   });
 
   it("should render height bar chart", async () => {
-    render(
+    renderWithSuspense(
       <ResidentsModal planet={mockPlanet} isOpen={true} onClose={mockOnClose} />
     );
 

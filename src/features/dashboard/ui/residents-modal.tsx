@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useCallback } from "react";
+import { useEffect, useMemo, useCallback, Suspense, lazy } from "react";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import { useResidents } from "@/shared/lib/react-query";
@@ -7,8 +7,24 @@ import { DataTable } from "@/shared/ui/components/data-table";
 import { useURLState } from "@/shared/lib/hooks/use-url-state";
 import type { Planet, Resident } from "@/shared/types";
 import type { TableColumn } from "@/shared/ui/components/data-table";
-import { Charts, MetricsCard, ShareUrlButton } from "@/shared/ui/components";
+import { ShareUrlButton } from "@/shared/ui/components";
 import { groupBy, map as lodashMap, toNumber, compact, mean } from "lodash";
+
+const MetricsCard = lazy(() =>
+  import("@/shared/ui/components").then((module) => ({
+    default: module.MetricsCard,
+  }))
+);
+const PieChart = lazy(() =>
+  import("@/shared/ui/components/charts/pie-chart").then((module) => ({
+    default: module.PieChart,
+  }))
+);
+const BarChart = lazy(() =>
+  import("@/shared/ui/components/charts/bar-chart").then((module) => ({
+    default: module.BarChart,
+  }))
+);
 
 interface ResidentsModalProps {
   planet: Planet | null;
@@ -144,6 +160,13 @@ export const ResidentsModal = ({
 
   if (!isOpen || !planet) return null;
 
+  const ChartLoadingFallback = () => (
+    <div className="sw-loading py-6 sm:py-10">
+      <div className="sw-loading-spinner"></div>
+      <span className="text-sm sm:text-base">{t("app.loading")}</span>
+    </div>
+  );
+
   const ChartSection = ({
     title,
     loading,
@@ -162,10 +185,7 @@ export const ResidentsModal = ({
         {title}
       </h3>
       {loading ? (
-        <div className="sw-loading py-6 sm:py-10">
-          <div className="sw-loading-spinner"></div>
-          <span className="text-sm sm:text-base">{t("app.loading")}</span>
-        </div>
+        <ChartLoadingFallback />
       ) : hasData ? (
         children
       ) : (
@@ -202,11 +222,13 @@ export const ResidentsModal = ({
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 sm:space-y-8 pb-16 sm:pb-20">
-          <MetricsCard
-            averageHeight={averageMetrics.averageHeight}
-            averageMass={averageMetrics.averageMass}
-            loading={isLoading}
-          />
+          <Suspense fallback={<ChartLoadingFallback />}>
+            <MetricsCard
+              averageHeight={averageMetrics.averageHeight}
+              averageMass={averageMetrics.averageMass}
+              loading={isLoading}
+            />
+          </Suspense>
 
           <DataTable
             data={residents}
@@ -225,10 +247,9 @@ export const ResidentsModal = ({
               hasData={genderData.length > 0}
               testId="gender-chart-container"
             >
-              <Charts.PieChart
-                data={genderData}
-                title={t("residents.gender")}
-              />
+              <Suspense fallback={<ChartLoadingFallback />}>
+                <PieChart data={genderData} title={t("residents.gender")} />
+              </Suspense>
             </ChartSection>
 
             <ChartSection
@@ -237,13 +258,15 @@ export const ResidentsModal = ({
               hasData={heightData.length > 0}
               testId="height-chart-container"
             >
-              <Charts.BarChart
-                data={heightData.map((d) => ({
-                  name: d.name,
-                  value: d.height,
-                }))}
-                title={t("residents.height")}
-              />
+              <Suspense fallback={<ChartLoadingFallback />}>
+                <BarChart
+                  data={heightData.map((d) => ({
+                    name: d.name,
+                    value: d.height,
+                  }))}
+                  title={t("residents.height")}
+                />
+              </Suspense>
             </ChartSection>
           </div>
         </div>
