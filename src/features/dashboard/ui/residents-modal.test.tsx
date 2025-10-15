@@ -86,8 +86,8 @@ describe("ResidentsModal", () => {
       expect(screen.getByTestId("data-table")).toBeInTheDocument();
     });
 
-    expect(screen.getByText("Name")).toBeInTheDocument();
-    expect(screen.getByText("Mass")).toBeInTheDocument();
+    expect(screen.getAllByText("Name")).toHaveLength(4);
+    expect(screen.getAllByText("Mass")).toHaveLength(1);
     expect(screen.getAllByText("Height")).toHaveLength(2);
     expect(screen.getAllByText("Gender")).toHaveLength(2);
   });
@@ -98,9 +98,9 @@ describe("ResidentsModal", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("Luke Skywalker")).toBeInTheDocument();
-      expect(screen.getByText("Leia Organa")).toBeInTheDocument();
-      expect(screen.getByText("C-3PO")).toBeInTheDocument();
+      expect(screen.getAllByText("Luke Skywalker")).toHaveLength(2);
+      expect(screen.getAllByText("Leia Organa")).toHaveLength(2);
+      expect(screen.getAllByText("C-3PO")).toHaveLength(2);
     });
   });
 

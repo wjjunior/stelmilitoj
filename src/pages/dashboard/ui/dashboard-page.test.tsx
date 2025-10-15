@@ -23,8 +23,8 @@ describe("DashboardPage", () => {
     expect(screen.getByRole("banner")).toBeInTheDocument();
 
     await waitFor(() => {
-      expect(screen.getByText("Tatooine")).toBeInTheDocument();
-      expect(screen.getByText("Alderaan")).toBeInTheDocument();
+      expect(screen.getAllByText("Tatooine")).toHaveLength(2);
+      expect(screen.getAllByText("Alderaan")).toHaveLength(2);
     });
   });
 
@@ -48,18 +48,19 @@ describe("DashboardPage", () => {
     render(<DashboardPage />);
 
     await waitFor(() => {
-      expect(screen.getByText("Tatooine")).toBeInTheDocument();
+      expect(screen.getAllByText("Tatooine")).toHaveLength(2);
     });
 
-    const tatooineRow = screen.getByText("Tatooine");
+    const tatooineRows = screen.getAllByText("Tatooine");
+    const tatooineRow = tatooineRows[0];
 
     await act(async () => {
       fireEvent.click(tatooineRow);
     });
 
     await waitFor(() => {
-      expect(screen.getByText("Luke Skywalker")).toBeInTheDocument();
-      expect(screen.getByText("Leia Organa")).toBeInTheDocument();
+      expect(screen.getAllByText("Luke Skywalker")).toHaveLength(2);
+      expect(screen.getAllByText("Leia Organa")).toHaveLength(2);
     });
   });
 
@@ -67,17 +68,18 @@ describe("DashboardPage", () => {
     render(<DashboardPage />);
 
     await waitFor(() => {
-      expect(screen.getByText("Tatooine")).toBeInTheDocument();
+      expect(screen.getAllByText("Tatooine")).toHaveLength(2);
     });
 
-    const tatooineRow = screen.getByText("Tatooine");
+    const tatooineRows = screen.getAllByText("Tatooine");
+    const tatooineRow = tatooineRows[0];
 
     await act(async () => {
       fireEvent.click(tatooineRow);
     });
 
     await waitFor(() => {
-      expect(screen.getByText("Luke Skywalker")).toBeInTheDocument();
+      expect(screen.getAllByText("Luke Skywalker")).toHaveLength(2);
     });
 
     const closeButton = screen.getByTestId("close-modal-button");

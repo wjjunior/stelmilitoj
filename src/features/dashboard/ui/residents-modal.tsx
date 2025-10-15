@@ -208,17 +208,15 @@ export const ResidentsModal = ({
             loading={isLoading}
           />
 
-          <div className="max-h-[calc(95vh-200px)] sm:max-h-[calc(90vh-120px)]">
-            <DataTable
-              data={residents}
-              columns={columns}
-              title=""
-              loading={isLoading}
-              error={error ? String(error) : undefined}
-              emptyMessage={t("residents.noResidents")}
-              pagination={paginationConfig}
-            />
-          </div>
+          <DataTable
+            data={residents}
+            columns={columns}
+            title=""
+            loading={isLoading}
+            error={error ? String(error) : undefined}
+            emptyMessage={t("residents.noResidents")}
+            pagination={paginationConfig}
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             <ChartSection

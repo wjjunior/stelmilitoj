@@ -61,8 +61,8 @@ describe("PlanetsTable", () => {
     render(<PlanetsTable />);
 
     await waitFor(() => {
-      expect(screen.getByText("Tatooine")).toBeInTheDocument();
-      expect(screen.getByText("Alderaan")).toBeInTheDocument();
+      expect(screen.getAllByText("Tatooine")).toHaveLength(2);
+      expect(screen.getAllByText("Alderaan")).toHaveLength(2);
     });
   });
 
@@ -80,7 +80,7 @@ describe("PlanetsTable", () => {
     render(<PlanetsTable />);
 
     await waitFor(() => {
-      expect(screen.getAllByText("Name")).toHaveLength(1);
+      expect(screen.getAllByText("Name")).toHaveLength(3);
       expect(screen.getAllByText("Climate")).toHaveLength(2);
       expect(screen.getAllByText("Terrain")).toHaveLength(2);
       expect(screen.getByText("Population")).toBeInTheDocument();
@@ -104,10 +104,11 @@ describe("PlanetsTable", () => {
     render(<PlanetsTable onPlanetClick={mockOnPlanetClick} />);
 
     await waitFor(() => {
-      expect(screen.getByText("Tatooine")).toBeInTheDocument();
+      expect(screen.getAllByText("Tatooine")).toHaveLength(2);
     });
 
-    const tatooineRow = screen.getByText("Tatooine");
+    const tatooineRows = screen.getAllByText("Tatooine");
+    const tatooineRow = tatooineRows[0];
 
     await act(async () => {
       fireEvent.click(tatooineRow);
@@ -130,8 +131,8 @@ describe("PlanetsTable", () => {
     render(<PlanetsTable />);
 
     await waitFor(() => {
-      expect(screen.getByText("200.0K")).toBeInTheDocument();
-      expect(screen.getByText("2000000000")).toBeInTheDocument();
+      expect(screen.getAllByText("200.0K")).toHaveLength(2);
+      expect(screen.getAllByText("2000000000")).toHaveLength(2);
     });
   });
 
@@ -139,8 +140,8 @@ describe("PlanetsTable", () => {
     render(<PlanetsTable />);
 
     await waitFor(() => {
-      expect(screen.getByText("10.465 km")).toBeInTheDocument();
-      expect(screen.getByText("12.500 km")).toBeInTheDocument();
+      expect(screen.getAllByText("10.465 km")).toHaveLength(2);
+      expect(screen.getAllByText("12.500 km")).toHaveLength(2);
     });
   });
 
@@ -148,8 +149,8 @@ describe("PlanetsTable", () => {
     render(<PlanetsTable />);
 
     await waitFor(() => {
-      expect(screen.getByText("2 known")).toBeInTheDocument();
-      expect(screen.getByText("1 known")).toBeInTheDocument();
+      expect(screen.getAllByText("2 known")).toHaveLength(2);
+      expect(screen.getAllByText("1 known")).toHaveLength(2);
     });
   });
 
@@ -165,7 +166,7 @@ describe("PlanetsTable", () => {
     render(<PlanetsTable onPlanetClick={mockOnPlanetClick} />);
 
     await waitFor(() => {
-      expect(screen.getByText("Tatooine")).toBeInTheDocument();
+      expect(screen.getAllByText("Tatooine")).toHaveLength(2);
     });
 
     const favoriteButton = screen.getAllByRole("button", {

@@ -165,6 +165,66 @@ export const DataTable = <T extends object>({
     }
   };
 
+  const renderMobileCard = (item: T, index: number) => {
+    const mainColumn = columns.find((col) => col.key === "name") || columns[0];
+    const otherColumns = columns.filter((col) => col.key !== mainColumn.key);
+
+    const mainValue =
+      mainColumn.key in item ? item[mainColumn.key as keyof T] : undefined;
+
+    return (
+      <div
+        key={index}
+        onClick={() => onRowClick?.(item)}
+        className={`${onRowClick ? "cursor-pointer" : ""} ${
+          rowClassName?.(item, index) || ""
+        } bg-gray-800 border border-gray-700 rounded-lg p-4 mb-3 hover:bg-gray-750 transition-colors`}
+      >
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="flex-shrink-0">
+              <div className="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center">
+                <span className="text-gray-900 text-sm font-bold">
+                  {String(mainValue || "")
+                    .charAt(0)
+                    .toUpperCase()}
+                </span>
+              </div>
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-white font-semibold text-base truncate">
+                {String(mainValue || "")}
+              </h3>
+              <p className="text-gray-400 text-xs">{mainColumn.label}</p>
+            </div>
+          </div>
+
+          <div className="space-y-2 mb-4">
+            {otherColumns.map((column) => {
+              const value =
+                column.key in item ? item[column.key as keyof T] : undefined;
+              if (!value) return null;
+
+              return (
+                <div
+                  key={column.key as string}
+                  className="flex justify-between items-start"
+                >
+                  <span className="text-gray-400 text-xs font-medium min-w-0 flex-1 mr-2">
+                    {column.label}:
+                  </span>
+                  <span className="text-gray-300 text-xs text-right min-w-0 flex-1">
+                    {column.render ? column.render(value, item) : String(value)}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   if (loading) {
     return (
       <div className="sw-loading">
@@ -216,78 +276,94 @@ export const DataTable = <T extends object>({
         </div>
       )}
 
-      <div className="overflow-x-auto -mx-4 sm:mx-0">
-        <table className="sw-table w-full">
-          <thead>
-            <tr>
-              {columns.map((column) => (
-                <th
-                  key={column.key as string}
-                  className={`${column.className || ""} ${
-                    column.sortable !== false
-                      ? "cursor-pointer hover:bg-gray-700 select-none"
-                      : ""
-                  } px-2 sm:px-4`}
-                  onClick={() =>
-                    column.sortable !== false &&
-                    handleSort(column.key as string)
-                  }
-                >
-                  <div className="flex items-center gap-1 sm:gap-2">
-                    <span className="text-xs sm:text-sm font-bold uppercase tracking-wider">
-                      {column.label}
-                    </span>
-                    {column.sortable !== false &&
-                      getSortIcon(column.key as string)}
-                  </div>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {paginatedData.length > 0 ? (
-              paginatedData.map((item, index) => (
-                <tr
-                  key={index}
-                  onClick={() => onRowClick?.(item)}
-                  className={`${onRowClick ? "cursor-pointer" : ""} ${
-                    rowClassName?.(item, index) || ""
-                  }`}
-                >
-                  {columns.map((column) => (
-                    <td
-                      key={column.key as string}
-                      className={`${column.className} px-2 sm:px-4 py-2 sm:py-4`}
-                    >
-                      <div className="text-xs sm:text-sm">
-                        {column.render
-                          ? column.render(
-                              column.key in item
-                                ? item[column.key as keyof T]
-                                : undefined,
-                              item
-                            )
-                          : column.key in item
-                          ? String(item[column.key as keyof T] || "")
-                          : ""}
-                      </div>
-                    </td>
-                  ))}
-                </tr>
-              ))
-            ) : (
+      <>
+        <div className="block md:hidden">
+          {paginatedData.length > 0 ? (
+            <div className="space-y-3">
+              {paginatedData.map((item, index) =>
+                renderMobileCard(item, index)
+              )}
+            </div>
+          ) : (
+            <div className="text-center py-6 text-gray-400 text-sm">
+              {emptyMessage}
+            </div>
+          )}
+        </div>
+
+        <div className="hidden md:block overflow-x-auto -mx-4 sm:mx-0">
+          <table className="sw-table w-full">
+            <thead>
               <tr>
-                <td
-                  colSpan={columns.length}
-                  className="text-center py-6 sm:py-8 text-gray-400 text-sm sm:text-base"
-                >
-                  {emptyMessage}
-                </td>
+                {columns.map((column) => (
+                  <th
+                    key={column.key as string}
+                    className={`${column.className || ""} ${
+                      column.sortable !== false
+                        ? "cursor-pointer hover:bg-gray-700 select-none"
+                        : ""
+                    } px-2 sm:px-4`}
+                    onClick={() =>
+                      column.sortable !== false &&
+                      handleSort(column.key as string)
+                    }
+                  >
+                    <div className="flex items-center gap-1 sm:gap-2">
+                      <span className="text-xs sm:text-sm font-bold uppercase tracking-wider">
+                        {column.label}
+                      </span>
+                      {column.sortable !== false &&
+                        getSortIcon(column.key as string)}
+                    </div>
+                  </th>
+                ))}
               </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {paginatedData.length > 0 ? (
+                paginatedData.map((item, index) => (
+                  <tr
+                    key={index}
+                    onClick={() => onRowClick?.(item)}
+                    className={`${onRowClick ? "cursor-pointer" : ""} ${
+                      rowClassName?.(item, index) || ""
+                    }`}
+                  >
+                    {columns.map((column) => (
+                      <td
+                        key={column.key as string}
+                        className={`${column.className} px-2 sm:px-4 py-2 sm:py-4`}
+                      >
+                        <div className="text-xs sm:text-sm">
+                          {column.render
+                            ? column.render(
+                                column.key in item
+                                  ? item[column.key as keyof T]
+                                  : undefined,
+                                item
+                              )
+                            : column.key in item
+                            ? String(item[column.key as keyof T] || "")
+                            : ""}
+                        </div>
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td
+                    colSpan={columns.length}
+                    className="text-center py-6 sm:py-8 text-gray-400 text-sm sm:text-base"
+                  >
+                    {emptyMessage}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </>
 
       {pagination && filteredAndSortedData.length > 0 && (
         <Pagination
