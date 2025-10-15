@@ -184,7 +184,7 @@ export const DataTable = <T extends object>({
   }
 
   return (
-    <div className={`sw-card ${className}`}>
+    <div className={`sw-card ${className}`} data-testid="data-table">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 sm:mb-6 gap-2">
         <h2 className="sw-title text-2xl sm:text-3xl lg:text-4xl">{title}</h2>
         <div className="text-xs sm:text-sm text-gray-400">

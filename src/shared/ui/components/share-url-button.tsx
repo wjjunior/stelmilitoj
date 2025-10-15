@@ -21,6 +21,7 @@ export const ShareUrlButton = () => {
       onClick={handleShare}
       className="flex items-center gap-2 px-2 sm:px-3 py-2 bg-yellow-400 text-black rounded-md hover:bg-yellow-300 transition-colors text-sm font-medium"
       title={t("common.shareUrl")}
+      data-testid="share-url-button"
     >
       {copied ? (
         <>

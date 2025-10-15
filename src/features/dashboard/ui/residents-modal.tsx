@@ -149,13 +149,15 @@ export const ResidentsModal = ({
     loading,
     hasData,
     children,
+    testId,
   }: {
     title: string;
     loading: boolean;
     hasData: boolean;
     children: React.ReactNode;
+    testId?: string;
   }) => (
-    <div>
+    <div data-testid={testId}>
       <h3 className="sw-title mb-3 sm:mb-4 text-xl sm:text-2xl lg:text-4xl">
         {title}
       </h3>
@@ -192,6 +194,7 @@ export const ResidentsModal = ({
             <button
               onClick={onClose}
               className="text-gray-400 hover:text-white transition-colors p-1 sm:p-2"
+              data-testid="close-modal-button"
             >
               <X className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
@@ -222,6 +225,7 @@ export const ResidentsModal = ({
               title=""
               loading={isLoading}
               hasData={genderData.length > 0}
+              testId="gender-chart-container"
             >
               <Charts.PieChart
                 data={genderData}
@@ -233,6 +237,7 @@ export const ResidentsModal = ({
               title=""
               loading={isLoading}
               hasData={heightData.length > 0}
+              testId="height-chart-container"
             >
               <Charts.BarChart
                 data={heightData.map((d) => ({

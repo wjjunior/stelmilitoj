@@ -24,7 +24,7 @@ i18n
   .init({
     resources,
     fallbackLng: "en",
-    debug: import.meta.env.DEV,
+    debug: import.meta.env.DEV && !import.meta.env.VITEST,
 
     detection: {
       order: ["localStorage", "navigator", "htmlTag"],
